@@ -19,6 +19,8 @@
   const LS_KEY = 'route0_lang';
   const COOKIE_KEY = 'r0_lang';
   const BANNER_DISMISS_KEY = 'r0_lang_banner_dismissed';
+  const DICT_VERSION = '20261201';
+  const DICT_CACHE_PREFIX = 'r0_i18n_' + DICT_VERSION + '_';
   const PROD_ORIGIN = 'https://route0.ecolifechallenge.com';
 
   const LANGUAGES = [
@@ -186,7 +188,7 @@
     }, 600);
   }
 
-  // Inject language-specific web fonts on demand
+  // Inject language-specific web fonts on demand without blocking initial render
   function ensureLanguageFont(meta) {
     if (!meta || !meta.fontHref) return;
     const id = 'r0-i18n-font-' + meta.code;
@@ -194,7 +196,9 @@
     const link = document.createElement('link');
     link.id = id;
     link.rel = 'stylesheet';
+    link.media = 'print';
     link.href = meta.fontHref;
+    link.onload = function () { link.media = 'all'; };
     document.head.appendChild(link);
   }
   ensureLanguageFont(activeMeta);
@@ -451,23 +455,38 @@
     else document.addEventListener('DOMContentLoaded', mount, { once: true });
   }
 
-  // Load JSON dictionaries
-  async function loadDictionaries() {
+  async function fetchDictionary(code) {
+    const cacheKey = DICT_CACHE_PREFIX + code;
     try {
-      const res = await fetch('assets/i18n/' + activeLang + '.json?v=20261201');
-      if (res.ok) dict = await res.json();
-    } catch (_) {
-      dict = {};
-    }
-
-    if (activeLang !== DEFAULT_LANG) {
-      try {
-        const fb = await fetch('assets/i18n/' + DEFAULT_LANG + '.json?v=20261201');
-        if (fb.ok) fallbackDict = await fb.json();
-      } catch (_) {
-        fallbackDict = {};
+      const cached = sessionStorage.getItem(cacheKey);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && typeof parsed === 'object') return parsed;
       }
+    } catch (_) {}
+
+    try {
+      const res = await fetch('assets/i18n/' + code + '.json?v=' + DICT_VERSION);
+      if (res.ok) {
+        const data = await res.json();
+        try { sessionStorage.setItem(cacheKey, JSON.stringify(data)); } catch (_) {}
+        return data;
+      }
+    } catch (_) {}
+    return {};
+  }
+
+  // Load JSON dictionaries in parallel (with sessionStorage cache for instant switching)
+  async function loadDictionaries() {
+    if (activeLang !== DEFAULT_LANG) {
+      const [primary, fb] = await Promise.all([
+        fetchDictionary(activeLang),
+        fetchDictionary(DEFAULT_LANG)
+      ]);
+      dict = primary;
+      fallbackDict = fb;
     } else {
+      dict = await fetchDictionary(activeLang);
       fallbackDict = dict;
     }
 

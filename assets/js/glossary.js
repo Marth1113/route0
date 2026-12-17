@@ -14,6 +14,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     return meta.title || fallbackTitle;
   };
 
+  const primaryGlossaryPath = I18N ? I18N.getGlossaryPath() : 'assets/data/glossary.json';
+  const glossaryFetchPromise = Promise.all([
+    fetch(primaryGlossaryPath + '?v=20261202').catch(() => null),
+    fetch('assets/data/published_schedule.json?v=20261202').catch(() => null)
+  ]);
+
   if (I18N && I18N.ready) {
     try { await I18N.ready; } catch (_) {}
   }
@@ -46,11 +52,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   try {
-    const primaryGlossaryPath = I18N ? I18N.getGlossaryPath() : 'assets/data/glossary.json';
-    const [gResPrimary, sRes] = await Promise.all([
-      fetch(primaryGlossaryPath + '?v=20261202').catch(() => null),
-      fetch('assets/data/published_schedule.json?v=20261202').catch(() => null)
-    ]);
+    const [gResPrimary, sRes] = await glossaryFetchPromise;
 
     let gRes = gResPrimary;
     if ((!gRes || !gRes.ok) && primaryGlossaryPath !== 'assets/data/glossary.json') {

@@ -18,13 +18,23 @@ document.addEventListener('DOMContentLoaded', async () => {
   initAnalyticsTracking();
   initBonusInteractions();
 
+  const hasScheduleConsumers = Boolean(
+    document.querySelector('#episodes-list') ||
+    document.querySelector('#hero-latest-btn') ||
+    document.querySelector('.nav-cta a') ||
+    document.querySelector('.header-mobile-cta')
+  );
+  const schedulePromise = hasScheduleConsumers
+    ? fetch('assets/data/published_schedule.json').catch(() => null)
+    : null;
+
   if (window.Route0I18n && window.Route0I18n.ready) {
     try { await window.Route0I18n.ready; } catch (_) {}
   }
 
   initRivalNameReveal();
   initShareFeatures();
-  await initEpisodeSchedule();
+  await initEpisodeSchedule(schedulePromise);
   realignInitialHash();
 });
 
@@ -489,7 +499,7 @@ function escapeHtmlStr(str) {
     .replace(/"/g, '&quot;');
 }
 
-async function initEpisodeSchedule() {
+async function initEpisodeSchedule(prefetchedSchedulePromise) {
   const container = document.querySelector('#episodes-list');
   const statusBadge = document.querySelector('#episodes-status-badge');
   const heroStatus = document.querySelector('#hero-status');
@@ -501,7 +511,9 @@ async function initEpisodeSchedule() {
   if (!container && !heroLatestBtn && !navCtaLinks.length && !mobileCtaLinks.length) return;
 
   try {
-    const res = await fetch('assets/data/published_schedule.json');
+    const res = prefetchedSchedulePromise
+      ? await prefetchedSchedulePromise
+      : await fetch('assets/data/published_schedule.json');
     if (!res.ok) return;
     const data = await res.json();
     if (window.Route0Schedule) window.Route0Schedule.applyTimeFallback(data);
