@@ -1,0 +1,688 @@
+/* ==========================================================================
+   Route 0 — Shared Site Chrome (Header, Mobile Hamburger Menu & Footer)
+   全5ページ（index / world / glossary / bonus / read）共通のヘッダー・フッターCSS
+   ========================================================================== */
+
+@charset "UTF-8";
+
+:root {
+  --chrome-ink: #05070d;
+  --chrome-paper: #eef1f6;
+  --chrome-paper-dim: #c3c9d6;
+  --chrome-mute: #8a93a6;
+  --chrome-faint: #5b6375;
+  --chrome-line: rgba(238, 241, 246, 0.1);
+  --chrome-line-strong: rgba(238, 241, 246, 0.22);
+  --chrome-cyan: #46e3ff;
+  --chrome-pink: #ff4f9a;
+  --chrome-pink-soft: rgba(255, 79, 154, 0.14);
+  --chrome-wrap: 1200px;
+  --chrome-gutter: clamp(20px, 5vw, 56px);
+  --header-h: 68px;
+  --chrome-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Shared Header ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  height: var(--header-h);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.4s var(--chrome-ease);
+}
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(5, 7, 13, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--chrome-ease);
+}
+.site-header.scrolled,
+body[data-page="read"] .site-header {
+  border-bottom-color: var(--chrome-line);
+}
+.site-header.scrolled::before,
+body[data-page="read"] .site-header::before {
+  opacity: 1;
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--chrome-gutter);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  flex: none;
+}
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.brand-name {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  color: #fff;
+}
+.brand-name span {
+  color: var(--chrome-pink);
+}
+.brand-sub {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--chrome-mute);
+  border-left: 1px solid var(--chrome-line-strong);
+  padding-left: 10px;
+  margin-left: 2px;
+}
+
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 28px);
+  list-style: none;
+}
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  color: var(--chrome-paper-dim);
+  position: relative;
+  padding-block: 6px;
+  white-space: nowrap;
+  transition: color 0.25s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 6px;
+  height: 1px;
+  background: var(--chrome-pink);
+  transition: right 0.35s var(--chrome-ease);
+}
+.nav-links a:hover,
+.nav-links a.is-active {
+  color: #fff;
+}
+.nav-links a:hover::after,
+.nav-links a.is-active::after {
+  right: 0;
+}
+.nav-links .nav-cta a {
+  color: var(--chrome-ink);
+  background: var(--chrome-paper);
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.nav-links .nav-cta a::after {
+  display: none;
+}
+.nav-links .nav-cta a:hover {
+  background: #fff;
+  box-shadow: 0 0 0 4px var(--chrome-pink-soft);
+}
+
+.header-mobile-cta {
+  display: none;
+}
+
+.hud-restore-top-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--chrome-cyan);
+  border: 1px solid rgba(70, 227, 255, 0.42);
+  background: rgba(70, 227, 255, 0.08);
+  white-space: nowrap;
+  flex: none;
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+}
+.hud-restore-top-btn:hover {
+  color: var(--chrome-ink);
+  background: var(--chrome-cyan);
+  border-color: var(--chrome-cyan);
+}
+.hud-restore-top-btn[hidden] {
+  display: none;
+}
+
+.mobile-menu-btn {
+  display: none;
+  width: 44px;
+  height: 44px;
+  position: relative;
+  z-index: 110;
+  flex: none;
+}
+.mobile-menu-btn span {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  height: 1.5px;
+  background: #fff;
+  transition: transform 0.35s var(--chrome-ease), opacity 0.2s;
+}
+.mobile-menu-btn span:nth-child(1) { top: 16px; }
+.mobile-menu-btn span:nth-child(2) { top: 22px; }
+.mobile-menu-btn span:nth-child(3) { top: 28px; }
+.mobile-menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.mobile-menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.mobile-menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* ---------- Shared Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--chrome-line);
+  padding: 48px 0 40px;
+  background: var(--chrome-ink);
+}
+.footer-inner {
+  width: 100%;
+  max-width: var(--chrome-wrap);
+  margin-inline: auto;
+  padding-inline: var(--chrome-gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  list-style: none;
+}
+.footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--chrome-mute);
+  transition: color 0.3s;
+}
+.footer-nav a:hover {
+  color: #fff;
+}
+.footer-author {
+  width: 100%;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--chrome-line);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+}
+.footer-author-label {
+  color: var(--chrome-faint);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+}
+.footer-author a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--chrome-mute);
+  transition: color 0.25s;
+}
+.footer-author a:hover {
+  color: var(--chrome-cyan);
+}
+.footer-copy {
+  width: 100%;
+  margin-top: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--chrome-line);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--chrome-faint);
+}
+
+/* ---------- Mobile Header & Hamburger Drawer (<= 900px) ---------- */
+@media (max-width: 900px) {
+  :root {
+    --header-h: 60px;
+  }
+  .header-inner {
+    gap: 8px;
+  }
+  .brand {
+    margin-right: auto;
+  }
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+  }
+  .brand-sub {
+    display: none;
+  }
+  .header-inner > nav {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+  .header-mobile-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--chrome-paper);
+    color: var(--chrome-ink);
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    flex: none;
+    transition: opacity 0.3s var(--chrome-ease), transform 0.3s var(--chrome-ease), background 0.2s;
+  }
+  body[data-page="top"] .header-mobile-cta {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-4px);
+  }
+  body[data-page="top"] .site-header.scrolled .header-mobile-cta {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+  .header-mobile-cta:hover {
+    background: #fff;
+  }
+  .mobile-menu-btn {
+    display: block;
+    flex: none;
+  }
+  .nav-links {
+    position: fixed;
+    inset: 0;
+    z-index: 105;
+    background: rgba(5, 7, 13, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    flex-direction: column;
+    justify-content: center;
+    gap: 26px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s var(--chrome-ease), visibility 0.35s;
+  }
+  .nav-links.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .nav-links a {
+    font-size: 0.95rem;
+  }
+}
+
+/* ---------- Multilingual Typography & Zero-FOUC ---------- */
+main {
+  transition: opacity 0.18s ease;
+}
+html.i18n-loading main {
+  opacity: 0;
+}
+
+/* EN: Crisp tech sans (Inter) + literary optical-size serif (Newsreader) */
+html[data-lang="en"] {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-prose: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+  --font-code: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+  --body-lh: 1.66;
+  --body-ls: -0.005em;
+  --reader-lh: 1.78;
+  --reader-ls: 0em;
+  font-kerning: normal;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* ES / PT-BR: Vibrant geometric-humanist sans (Plus Jakarta Sans) + warm literary serif (Lora) with crisp Latin-Ext diacritics */
+html[data-lang="es"],
+html[data-lang="pt-br"] {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-prose: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-base: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+  --font-code: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+  --body-lh: 1.68;
+  --body-ls: 0em;
+  --reader-lh: 1.78;
+  --reader-ls: 0em;
+  font-kerning: normal;
+}
+
+/* FR: Refined French editorial humanist sans (Source Sans 3) + optical literary serif (Newsreader) */
+html[data-lang="fr"] {
+  --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-prose: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-base: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+  --font-code: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+  --body-lh: 1.68;
+  --body-ls: 0em;
+  --reader-lh: 1.78;
+  --reader-ls: 0em;
+  font-kerning: normal;
+}
+
+/* ZH-TW: Taiwan standard Traditional Chinese (Noto Sans TC / Noto Serif TC) + strict CJK punctuation rules */
+html[data-lang="zh-tw"] {
+  --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-prose: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-base: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-heading: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-serif: 'Noto Serif TC', 'PMingLiU', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Noto Sans TC', Consolas, monospace;
+  --font-code: 'JetBrains Mono', 'Fira Code', 'Noto Sans TC', Consolas, monospace;
+  --body-lh: 1.9;
+  --body-ls: 0.03em;
+  --reader-lh: 2.0;
+  --reader-ls: 0.03em;
+  line-break: strict;
+}
+
+/* ZH-CN: Mainland standard Simplified Chinese (Noto Sans SC / Noto Serif SC) + strict CJK punctuation rules */
+html[data-lang="zh-cn"] {
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-prose: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-base: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-heading: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Noto Sans SC', Consolas, monospace;
+  --font-code: 'JetBrains Mono', 'Fira Code', 'Noto Sans SC', Consolas, monospace;
+  --body-lh: 1.9;
+  --body-ls: 0.03em;
+  --reader-lh: 2.0;
+  --reader-ls: 0.03em;
+  line-break: strict;
+}
+
+/* KO: Cyber-sharp Hangul (IBM Plex Sans KR) + cinematic Batang serif (Noto Serif KR) + word-break: keep-all */
+html[data-lang="ko"] {
+  --font-sans: 'IBM Plex Sans KR', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-prose: 'IBM Plex Sans KR', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-base: 'IBM Plex Sans KR', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-heading: 'IBM Plex Sans KR', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-serif: 'Noto Serif KR', 'Batang', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'IBM Plex Sans KR', Consolas, monospace;
+  --font-code: 'JetBrains Mono', 'Fira Code', 'IBM Plex Sans KR', Consolas, monospace;
+  --body-lh: 1.82;
+  --body-ls: -0.015em;
+  --reader-lh: 1.92;
+  --reader-ls: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* ---------- Language Switcher (Header Dropdown) ---------- */
+.lang-switcher {
+  position: relative;
+  flex: none;
+}
+
+.lang-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--chrome-line-strong);
+  background: rgba(9, 13, 23, 0.72);
+  color: var(--chrome-paper);
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.lang-trigger:hover,
+.lang-trigger[aria-expanded="true"] {
+  border-color: var(--chrome-cyan);
+  color: #fff;
+  background: rgba(70, 227, 255, 0.12);
+}
+.lang-globe {
+  color: var(--chrome-cyan);
+  flex: none;
+}
+.lang-caret {
+  font-size: 0.65rem;
+  color: var(--chrome-mute);
+  transition: transform 0.2s var(--chrome-ease);
+}
+.lang-trigger[aria-expanded="true"] .lang-caret {
+  transform: rotate(180deg);
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 200;
+  min-width: 210px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(70, 227, 255, 0.28);
+  background: rgba(7, 11, 20, 0.97);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lang-menu[hidden] {
+  display: none;
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--chrome-paper-dim);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+.lang-option:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+.lang-option.is-current {
+  background: rgba(70, 227, 255, 0.13);
+  color: var(--chrome-cyan);
+  font-weight: 700;
+}
+.lang-opt-code {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--chrome-mute);
+}
+.lang-option.is-current .lang-opt-code {
+  color: var(--chrome-cyan);
+}
+
+/* ---------- Footer Language Bar ---------- */
+.footer-langs {
+  width: 100%;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--chrome-line);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.footer-lang-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.footer-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--chrome-line);
+  background: transparent;
+  color: var(--chrome-mute);
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.footer-lang-btn:hover {
+  border-color: var(--chrome-line-strong);
+  color: #fff;
+}
+.footer-lang-btn.is-current {
+  border-color: rgba(70, 227, 255, 0.5);
+  background: rgba(70, 227, 255, 0.1);
+  color: var(--chrome-cyan);
+  font-weight: 700;
+}
+
+/* ---------- First-Visit Language Suggestion Banner ---------- */
+.r0-lang-suggest {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: 18px;
+  z-index: 9975;
+  max-width: 500px;
+  margin-inline: auto;
+  padding: 10px 12px 10px 16px;
+  border-radius: 999px;
+  background: rgba(7, 11, 20, 0.96);
+  border: 1px solid rgba(70, 227, 255, 0.48);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #eef1f6;
+  font-size: 0.82rem;
+}
+.r0-lang-suggest-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.r0-lang-suggest-go {
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--chrome-cyan);
+  color: var(--chrome-ink);
+  font-weight: 700;
+  font-size: 0.76rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.r0-lang-suggest-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--chrome-line-strong);
+  background: transparent;
+  color: var(--chrome-mute);
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+.r0-lang-suggest-close:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+@media (max-width: 900px) {
+  .lang-trigger {
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 0.68rem;
+  }
+  .r0-lang-suggest {
+    border-radius: 12px;
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,65 @@
+# ========================================================
+# Route 0 (ルート・ゼロ) .gitignore
+# ========================================================
+
+# 【最重要】未暗号化の読了特典・ボツアイデア・制作裏話・プロモーション管理の元データ（絶対にコミット禁止）
+# 先頭が「_」で始まるフォルダ・ファイルはすべて無条件でGit追跡から除外
+/_*
+_raw_assets/
+_notebook_assets/
+_archives/
+_promotion/
+_unencrypted/
+_workspace/
+_tools/
+*_unencrypted.*
+*.raw.*
+*.draft.*
+
+# 秘密鍵・ローカル設定・環境変数（絶対にコミット禁止）
+*.local.json
+.env
+.env.*
+*.key
+*.pem
+
+# ローカル専用スクリプト・AIエージェント設定（GitHub公開不要）
+.agents/
+scripts/build_secret_vault.py
+
+# 原稿元ファイル（Word, 一時テキスト等）
+*.docx
+*.doc
+*.pages
+*.tmp
+*.bak
+
+# 画像編集マスターファイル（高解像度PSD, Clip Studio, AI等）
+*.psd
+*.clip
+*.ai
+*.xcf
+assets/images/original/
+
+# OS・エディタ生成ファイル
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# ログ・一時・ランタイムキャッシュ・依存関係
+*.log
+*.orig
+/_tmp/
+/tmp_*
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+venv/
+
+# 音声マスター原本（無圧縮フォーマットは非公開領域管理）
+*.wav
+*.flac
+*.aiff

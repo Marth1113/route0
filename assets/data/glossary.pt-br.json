@@ -1,0 +1,724 @@
+{
+  "total_episodes": 14,
+  "total_terms": 124,
+  "episodes": [
+    {
+      "ep": 1,
+      "title": "Um resgate de 10 bilhões de ienes e um mês de pudim artesanal",
+      "spoiler": false,
+      "terms": [
+        {
+          "id": 1,
+          "term": "LFI (Local File Inclusion / Inclusão de Arquivo Local)",
+          "description": "Vulnerabilidade e técnica de ataque que explora falhas na validação de entrada de aplicações web para forçar o servidor a carregar e expor arquivos internos privados, como arquivos de configuração e logs do sistema."
+        },
+        {
+          "id": 2,
+          "term": "Envenenamento de Logs (Log Poisoning)",
+          "description": "Técnica que consiste em injetar deliberadamente scripts maliciosos executáveis (como código PHP ou Bash) nos logs de acesso de um servidor web ou SSH. Quando combinada com uma vulnerabilidade de LFI, faz com que um simples arquivo de log em texto puro seja executado como programa, abrindo uma porta de entrada para a invasão."
+        },
+        {
+          "id": 3,
+          "term": "GTFOBins / Escalação de Privilégios (Privilege Escalation)",
+          "description": "Técnica de ataque em sistemas Unix/Linux em que um usuário comum, sem permissões administrativas, explora erros de configuração ou comportamentos inesperados de comandos padrão (como binários liberados no sudo) para conquistar privilégios máximos (root). O GTFOBins é um banco de dados real de pesquisa que cataloga esses binários exploráveis."
+        },
+        {
+          "id": 4,
+          "term": "cgroup (Control Groups) / freezer.state (v1) e cgroup.freeze (v2)",
+          "description": "Recurso do kernel Linux que permite limitar, isolar e monitorar recursos do sistema — como CPU e memória — por grupos de processos. Em ambientes Linux legados, como o servidor do Hospital Universitário Central de Toto no Episódio 1, utiliza-se o subsistema Freezer do `cgroups v1` (`freezer.state`), enquanto nos ambientes modernos de nave-mãe e fortaleza a partir do Episódio 10 emprega-se o `cgroup v2` (`cgroup.freeze`). Ambos permitem suspender (congelar) instantaneamente todo um grupo de processos mantendo seu estado intacto na memória."
+        },
+        {
+          "id": 5,
+          "term": "Ransomware e Wiper",
+          "description": "Ransomware é um malware que criptografa os dados da vítima sem autorização e exige um resgate para fornecer a chave de descriptografia. Já o wiper não busca resgate: é uma arma cibernética destrutiva projetada para apagar e corromper dados de forma irreversível, inutilizando completamente o sistema."
+        },
+        {
+          "id": 6,
+          "term": "Análise de Seed de PRNG (Pseudo-Random Number Generator / Gerador de Números Pseudoaleatórios)",
+          "description": "Técnica avançada de criptoanálise matemática: quando os 'números aleatórios' usados para gerar chaves de criptografia não são verdadeiramente aleatórios, mas sim calculados por fórmulas determinísticas, descobrir a 'seed' (valor inicial) permite recalcular e deduzir todas as chaves geradas, recuperando os dados intactos."
+        },
+        {
+          "id": 7,
+          "term": "Canary Token (Token Canário)",
+          "description": "Técnica defensiva inspirada nos canários usados em minas de carvão para detectar perigo. Consiste em plantar um identificador especial (beacon) dentro de documentos ou bancos de dados falsos que, no instante em que é acessado, envia um alerta silencioso ao administrador com o endereço IP de origem, revelando a localização do invasor."
+        },
+        {
+          "id": 8,
+          "term": "Servidor C2 (Command and Control Server)",
+          "description": "Servidor central de comando e controle usado por invasores para enviar instruções remotas a malwares já infiltrados nos dispositivos alvo e coletar os dados exfiltrados."
+        },
+        {
+          "id": 9,
+          "term": "UEFI / LogoFAIL",
+          "description": "UEFI é o firmware fundamental que roda na placa-mãe ao ligar o computador, antes mesmo do sistema operacional. LogoFAIL é uma técnica real de ponta que explora vulnerabilidades no processamento das imagens de logotipo exibidas na inicialização, permitindo que o invasor se infiltre na camada mais profunda da máquina antes que qualquer defesa do SO (como antivírus) seja carregada."
+        }
+      ]
+    },
+    {
+      "ep": 2,
+      "title": "A loja de eletrônicos de Akihabara e o Gêmeo Maligno (Evil Twin)",
+      "spoiler": false,
+      "terms": [
+        {
+          "id": 10,
+          "term": "Gêmeo Maligno (Evil Twin / Ponto de Acesso Wi-Fi Falso)",
+          "description": "Ataque que consiste em montar um ponto de acesso Wi-Fi falso nas proximidades transmitindo exatamente o mesmo nome de rede (SSID) e características de um Wi-Fi público legítimo de cafés ou ruas, enganando as vítimas para que se conectem a ele a fim de interceptar o tráfego e roubar senhas."
+        },
+        {
+          "id": 11,
+          "term": "Ataque de Quadro Deauthentication (Desconexão Forçada de Wi-Fi)",
+          "description": "Ataque que explora uma brecha na especificação Wi-Fi (IEEE 802.11) enviando pacotes falsos de desautenticação (Deauth) ao celular da vítima fingindo ser o roteador legítimo. Isso desconecta à força o aparelho da rede verdadeira e o induz a se reconectar automaticamente ao 'Gêmeo Maligno' de sinal mais forte."
+        },
+        {
+          "id": 12,
+          "term": "SSL Stripping",
+          "description": "Ataque de downgrade que força uma conexão segura e criptografada (HTTPS) a voltar para texto puro sem criptografia (HTTP), expondo completamente senhas e dados de cartão de crédito digitados pelo usuário durante a interceptação."
+        },
+        {
+          "id": 13,
+          "term": "Fox Hunting (Radiogoniometria / Caça à Raposa)",
+          "description": "Técnica de busca e competição de radioamadorismo em que se utiliza uma antena direcional (que capta com mais força sinais vindos de uma direção específica) e um receptor portátil para medir a intensidade das ondas e localizar fisicamente a pé a origem da transmissão — a 'raposa', ou seja, o invasor escondido."
+        },
+        {
+          "id": 14,
+          "term": "Cristal Fotônico Topológico (Isolante Hall de Vale)",
+          "description": "Estrutura nanomaterial óptica de ponta que usa propriedades geométricas (topológicas) da matéria para reduzir praticamente a zero a perda de energia por espalhamento ou reflexão da luz. Na obra, é empregado nos chaveiros de IA de Nemu (núcleos neuromórficos ópticos)."
+        },
+        {
+          "id": 15,
+          "term": "OWPT (Optical Wireless Power Transfer / Transferência Óptica de Energia sem Fio)",
+          "description": "Tecnologia avançada que transmite energia elétrica sem fio projetando luz (como laser ou infravermelho) sobre um pequeno receptor fotovoltaico, em vez de usar ondas de rádio. Não gera ruído eletromagnético e permite fornecer energia e comunicação óptica ultrarrápida simultaneamente, mesmo em ambientes com isolamento físico total."
+        },
+        {
+          "id": 16,
+          "term": "MPW (Multi-Project Wafer) e Gravação Direta a Laser de Femtossegundos (FLDW)",
+          "description": "Tecnologia central do sistema híbrido de fabricação em três etapas de Gen Narumi: produzir pastilhas nuas de cristal fotônico topológico com redes de centenas de nanômetros por meio de serviços compartilhados de prototipagem em wafer multiprotótipo (MPW) para pesquisa em semicondutores/fotônica e a sala limpa compartilhada de uma universidade nacional; gravar diretamente memória 5D e guias de onda ópticos 3D no interior de vidro de quartzo com uma máquina a laser de femtossegundos de bancada modificada em um porão com isolamento antivibração (FLDW); e acoplá-los opticamente em sua bancada."
+        }
+      ]
+    },
+    {
+      "ep": 3,
+      "title": "O canto da Sereia (Siren) e a armadilha de phishing invisível",
+      "spoiler": false,
+      "terms": [
+        {
+          "id": 17,
+          "term": "Ataque Homográfico IDN (Internationalized Domain Name Homograph Attack)",
+          "description": "Técnica sofisticada de falsificação que registra domínios fraudulentos misturando caracteres de alfabetos diferentes indistinguíveis a olho nu — como o 'a' latino e o 'а' cirílico — para criar URLs visualmente idênticas às legítimas (como bаnk.com) e enganar as vítimas."
+        },
+        {
+          "id": 18,
+          "term": "Punycode",
+          "description": "Esquema de codificação que converte nomes de domínio internacionalizados (com caracteres japoneses, cirílicos ou acentuados) em um formato composto apenas por letras ASCII, números e hífens iniciado por 'xn--...', compreensível pelo DNS da internet. Verificar o endereço em Punycode na barra do navegador revela na hora caracteres disfarçados."
+        },
+        {
+          "id": 19,
+          "term": "Proxy Reverso AiTM (Adversary-in-the-Middle / Evilginx)",
+          "description": "Ferramenta perigosa de ataque intermediário que posiciona um proxy reverso falso bem no meio entre o navegador da vítima e o site verdadeiro de um banco ou serviço. Ele repassa em tempo real até mesmo o código temporário (TOTP) digitado pelo usuário para concluir o login legítimo, capturando silenciosamente o cookie de sessão já autenticado."
+        },
+        {
+          "id": 20,
+          "term": "Bypass de MFA (Contorno de Autenticação Multifator)",
+          "description": "Conjunto de técnicas voltadas a neutralizar ou burlar a autenticação em dois fatores (2FA) ou multifator (MFA), como códigos via SMS ou aplicativos autenticadores. Em vez de roubar apenas a senha, o método moderno mais comum é sequestrar a sessão já autenticada (cookie) usando um proxy AiTM."
+        },
+        {
+          "id": 21,
+          "term": "Engenharia Social (Social Engineering)",
+          "description": "Técnica que, em vez de explorar falhas técnicas em computadores, manipula brechas psicológicas humanas — como descuido, medo, confiança ou boa vontade — para extrair senhas e informações sigilosas ou induzir ações indevidas (por exemplo, ligações fraudulentas ou ordens simulando emergências)."
+        },
+        {
+          "id": 22,
+          "term": "Segregação de Funções (Separation of Duties)",
+          "description": "Princípio fundamental de segurança organizacional que impede que uma única pessoa tenha autoridade para concluir sozinha uma operação crítica (como transferências bancárias de alto valor), dividindo o poder entre múltiplos cargos e sistemas — como aprovador e executor — para evitar fraudes e erros."
+        },
+        {
+          "id": 23,
+          "term": "Inundação de Buffer de Áudio (Audio Buffer Flooding)",
+          "description": "Ataque acústico de negação de serviço (DoS) que bombardeia o subsistema de áudio de um PC ou smartphone (como o driver PulseAudio) com um volume excessivo de pacotes de stream de áudio acima de sua capacidade, saturando o buffer de memória e congelando ou neutralizando o microfone e o processamento sonoro."
+        }
+      ]
+    },
+    {
+      "ep": 4,
+      "title": "Uma mentira de um único frame e a voz que acredita na amiga",
+      "spoiler": false,
+      "terms": [
+        {
+          "id": 24,
+          "term": "eBPF (Extended Berkeley Packet Filter) / XDP (eXpress Data Path)",
+          "description": "Tecnologia moderna que permite executar programas personalizados de forma segura e ultrarrápida dentro do kernel Linux sem modificar o código-fonte do kernel. O XDP, em especial, descarta (dropa) pacotes maliciosos no ponto mais rápido possível — assim que chegam à placa de rede (NIC), antes de passarem pela pilha pesada do SO —, oferecendo poder imenso contra ataques de inundação na casa dos terabits."
+        },
+        {
+          "id": 25,
+          "term": "rPPG (Remote Photoplethysmography / Fotopletismografia Remota)",
+          "description": "Técnica biométrica sem contato que detecta o batimento cardíaco a partir de vídeo analisando variações periódicas minúsculas na tonalidade avermelhada da pele do rosto causadas pela absorção de luz pela hemoglobina nos capilares. Como vídeos deepfake sintetizados estatisticamente não possuem essa pulsação biológica (apresentam curva completamente plana), o rPPG serve como prova científica decisiva para desmascarar falsificações."
+        },
+        {
+          "id": 26,
+          "term": "Computação de Reservatório Óptico (Optical Reservoir Computing)",
+          "description": "Paradigma de computação de próxima geração que utiliza interferência e espalhamento não linear da luz para projetar e analisar séries temporais (como áudio e vídeo) em espaços de características de alta dimensão na velocidade da luz e com consumo mínimo de energia. Permite captar ruídos de fase diminutos e micro-oscilações biométricas instantaneamente."
+        },
+        {
+          "id": 27,
+          "term": "Perturbação / Patch Adversarial (Adversarial Perturbation / Patch)",
+          "description": "Ruído visual minúsculo ou padrão geométrico calculado com precisão, imperceptível ao olho humano, projetado para enganar modelos de IA (deep learning). Quando injetado na camada de entrada ou no espaço latente (Latent Space) de uma IA, provoca alucinações severas (erros de reconhecimento e colapso) que fazem o modelo travar."
+        },
+        {
+          "id": 28,
+          "term": "Rollback e Revogação de Token (Revocation)",
+          "description": "Em bancos de dados e sistemas financeiros, rollback é o processo de desfazer transações indevidas, devolvendo o sistema ao estado anterior à execução. Já a revogação (Revoke) consiste em invalidar forçadamente pelo servidor as credenciais ou tokens de autenticação roubados pelo invasor, expulsando-o do sistema."
+        }
+      ]
+    },
+    {
+      "ep": 5,
+      "title": "Um milhão de marionetes (Legion) e a cidade inteligente em chamas",
+      "spoiler": false,
+      "terms": [
+        {
+          "id": 29,
+          "term": "Botnet IoT (Malware da família Mirai)",
+          "description": "Rede de dispositivos IoT desprotegidos ao redor do mundo — como câmeras IP, roteadores domésticos e eletrodomésticos inteligentes — infectados e controlados remotamente em sincronia como um 'exército de robôs' (botnet). O Mirai é um malware IoT real que chocou o mundo em 2016 ao varrer automaticamente a internet em busca de aparelhos ainda usando login e senha padrão de fábrica."
+        },
+        {
+          "id": 30,
+          "term": "Abertura Automática de Portas via UPnP (Universal Plug and Play)",
+          "description": "Padrão conveniente que permite que consoles de videogame e câmeras IP domésticas abram e configurem automaticamente portas no roteador Wi-Fi para se comunicar com a internet. Porém, quando explorado por malwares, permite atravessar o firewall do roteador de dentro para fora e criar portas dos fundos acessíveis externamente."
+        },
+        {
+          "id": 31,
+          "term": "Ataque DDoS de Amplificação DNS (DNS Amplification Attack)",
+          "description": "Ataque em que o invasor falsifica o endereço IP de origem colocando o IP do servidor alvo e envia em massa pequenos pacotes para servidores DNS públicos (open resolvers) ao redor do mundo solicitando respostas enormes (como registros TXT ou ANY com DNSSEC). As respostas, dezenas ou centenas de vezes maiores, são refletidas simultaneamente sobre a vítima, sufocando o link com um tsunami de pacotes."
+        },
+        {
+          "id": 32,
+          "term": "IX (Internet eXchange Point / Ponto de Troca de Tráfego)",
+          "description": "Grande 'entroncamento' físico da internet onde redes diferentes — provedores (ISPs), operadoras de telecomunicações e data centers — interconectam-se para trocar tráfego diretamente entre si. Além dos grandes IXs centrais em metrópoles como Tóquio, existem também IXs regionais (de borda) que concentram o tráfego local."
+        },
+        {
+          "id": 33,
+          "term": "Roteador de Borda (Border Gateway Router / Edge Router)",
+          "description": "Roteador crítico posicionado na 'fronteira' entre a própria rede (AS: Sistema Autônomo) e a internet externa (operadoras de trânsito ou IXs). Ele troca informações de roteamento com redes externas e decide por qual caminho os pacotes de dados devem trafegar."
+        },
+        {
+          "id": 34,
+          "term": "BGP (Border Gateway Protocol) e Sequestro de BGP (BGP Hijacking)",
+          "description": "BGP é o protocolo padrão global usado por roteadores de borda para informar uns aos outros qual é o caminho mais curto para entregar dados a cada bloco de endereços IP. O sequestro de BGP (BGP hijacking) é um ciberataque de escala estatal que injeta anúncios de rota falsos ('o caminho mais curto para este IP passa pelo meu roteador'), desviando todo o tráfego de terceiros para servidores do invasor ou jogando-o em um beco sem saída (blackhole) para derrubar a conectividade."
+        },
+        {
+          "id": 35,
+          "term": "Roteamento Blackhole (Blackhole Routing)",
+          "description": "Configuração de roteamento que descarta silenciosamente (para null0) os pacotes destinados a determinado endereço IP sem encaminhá-los nem devolver mensagens de erro. Originalmente usado como defesa emergencial para sacrificar um IP sob ataque DDoS e proteger o resto da rede, quando combinado com sequestro de BGP pelo invasor torna-se uma prisão que apaga e isola toda uma região da internet."
+        },
+        {
+          "id": 36,
+          "term": "Jamming Direcional de Radiofrequência e Banda ISM",
+          "description": "Técnica que dispara pulsos intensos de ondas de rádio concentrados em faixas específicas — como as bandas ISM (Industrial, Científica e Médica) de 2,4 GHz e 5 GHz, usadas por Wi-Fi e controle de drones — para saturar o receptor da vítima e interromper à força a comunicação. Na história, o jammer artesanal de Gen queima o sinal de controle dos drones descontrolados, forçando o pouso de emergência (fail-safe)."
+        },
+        {
+          "id": 37,
+          "term": "Roteamento Anycast",
+          "description": "Técnica de rede que atribui exatamente o mesmo endereço IP a vários servidores distribuídos pelo país ou pelo mundo, deixando o protocolo BGP encaminhar automaticamente cada usuário para o ponto fisicamente mais próximo. É a base de grandes CDNs (como Cloudflare e Akamai) e servidores DNS globais."
+        },
+        {
+          "id": 38,
+          "term": "Centro de Mitigação Distribuído (Scrubbing Center)",
+          "description": "Grande muralha defensiva contra ataques DDoS na casa dos terabits: usando Anycast, o tráfego massivo do ataque é espalhado por múltiplos centros de limpeza (scrubbing centers) ao redor do mundo, que filtram e descartam os pacotes maliciosos ('lavando' o tráfego) e encaminham apenas as conexões legítimas ao servidor real."
+        },
+        {
+          "id": 39,
+          "term": "RPKI / ROA (Route Origin Authorization / Autorização de Origem de Rota)",
+          "description": "Padrão moderno de segurança para BGP que utiliza assinaturas criptográficas para comprovar e verificar qual organização (número AS) tem autorização legítima para anunciar determinado bloco de endereços IP. Com isso, roteadores conseguem classificar automaticamente rotas falsas de sequestro de BGP (por ataque ou erro) como inválidas (Invalid) e bloqueá-las."
+        },
+        {
+          "id": 40,
+          "term": "Comunicação Óptica em Espaço Livre (FSO: Free Space Optics)",
+          "description": "Tecnologia de comunicação óptica sem fio de altíssima velocidade que transmite feixes de laser diretamente pela atmosfera usando transceptores laser com gimbal de rastreamento automático e domos receptores onde não é possível lançar cabos de fibra óptica. No Episódio 5, é usada para superar o sequestro BGP e o corte de linhas terrestres da Legião, criando um desvio físico direto do terraço do Edifício Dai-ichi Denpa em Akihabara até o domo receptor no telhado da Narumi Denki Shokai para conectar diretamente ao backbone superior da JPIX."
+        }
+      ]
+    },
+    {
+      "ep": 6,
+      "title": "A Aliança do Pudim de Akihabara e a loira perdida",
+      "spoiler": false,
+      "terms": [
+        {
+          "id": 41,
+          "term": "Ataque Relay NFC (Ghost Tap / Retransmissão APDU ISO 14443-A)",
+          "description": "Técnica de furto cibernético que irradia ondas de 13,56 MHz amplificadas ilegalmente (como 3.500 mW) por meio de uma antena loop direcional externa para excitar à distância cartões sem contato (crédito por aproximação ou bilhetes de transporte) ainda dentro da bolsa ou carteira da vítima. Os dados lidos (comandos APDU ISO/IEC 14443-A) são retransmitidos em tempo real (em milissegundos) pela internet (via WebSocket) até uma maquininha POS de fachada no exterior, concluindo compras fraudulentas sem que a vítima jamais tire o cartão da bolsa."
+        },
+        {
+          "id": 42,
+          "term": "EMV Contactless e Proxmark3",
+          "description": "EMV Contactless é o padrão global de comunicação usado em pagamentos por aproximação com cartão de crédito, no qual o chip do cartão e a maquininha trocam comandos e respostas chamados APDU (Application Protocol Data Unit). Já o Proxmark3 é um hardware real de alto desempenho amplamente usado em pesquisas e auditorias de segurança RFID/NFC, que na história foi modificado ilegalmente pelo criminoso com um amplificador RF de 3.500 mW."
+        },
+        {
+          "id": 43,
+          "term": "Posicionamento por Tempo de Ida e Volta 802.11mc FTM (Fine Timing Measurement)",
+          "description": "Padrão Wi-Fi de última geração para localização espacial que mede em nanossegundos o tempo de voo (ToF: Time of Flight / RTT: Round Trip Time) de um pacote entre o dispositivo e o ponto de acesso, calculando distância física e direção por triangulação. Diferentemente da estimativa grosseira por intensidade de sinal (RSSI), alcança precisão de dezenas de centímetros a poucos metros mesmo em áreas urbanas densas ou ambientes fechados."
+        },
+        {
+          "id": 44,
+          "term": "Rede Isca Espacial de RF (RTT Spoofer / RF Tarpit)",
+          "description": "Sistema físico de defesa antiescaneamento montado por Gen Narumi e Nemu Byakuya entre os becos de Sotokanda e os viadutos ao longo do rio Kanda. Ao detectar uma varredura direcional ilegal 802.11mc FTM, placas repetidoras ESP32 e refletores de metamaterial devolvem em cascata sinais refletidos falsos com atrasos e deslocamentos de fase intencionais em nanossegundos (+412,0 ns etc.). Isso induz um loop infinito de coordenadas no scanner do invasor, conduzindo-o em zigue-zague para longe da base secreta (Sotokanda 3-chome) até isolá-lo (tarpit) na outra margem do rio Kanda, sob o viaduto da linha JR Chuo em frente ao Radio Garden, no extremo sul da ponte Manseibashi."
+        },
+        {
+          "id": 45,
+          "term": "Efeito Gaiola de Faraday (Faraday Cage / Blindagem e Reflexão Múltipla em Estrutura de Aço)",
+          "description": "Fenômeno físico em que um espaço cercado por material condutor (metal ou vigas de aço) impede a entrada de ondas eletromagnéticas externas ou as atenua por reflexões múltiplas. No Episódio 6, os imensos pilares de treliça de aço verde da linha JR Chuo acima e ao redor do Radio Garden, no lado sul da ponte Manseibashi, formam uma gaiola de Faraday natural que bloqueia o sinal de GPS dos óculos AR de Stella (deixando-os em NO SIGNAL)."
+        },
+        {
+          "id": 46,
+          "term": "Ressonância Óptica de Proximidade em Cristal Fotônico Topológico (Sincronização de Portadora em 532 nm)",
+          "description": "Fenômeno de ressonância de fase ultrassensível (taxa de sincronia de 99,94%) ocorrido quando o guia de onda nanométrico de isolante Hall de vale do núcleo de inteligência fotônica Mimir, criado por Gen Narumi, aproximou-se a menos de 2 mm da harmônica da portadora de comunicação dos óculos AR de Stella (comprimento de onda 532,0 nm, faixa verde-esmeralda). A assinatura óptica não hostil de Stella gravada nesse instante no cristal de memória de Mimir torna-se um prenúncio decisivo que ganhará enorme significado na reta final da história."
+        },
+        {
+          "id": 47,
+          "term": "Cristal de Memória de Vidro Nanoestruturado 5D (5D Optical Data Storage)",
+          "description": "Tecnologia real de armazenamento óptico de vanguarda que usa lasers de femtossegundo para gravar nanoestruturas tridimensionais (voxels) no interior de vidro de quartzo, codificando dados em 'cinco dimensões' (três coordenadas espaciais mais duas propriedades ópticas: polarização e intensidade da luz). Um pequeno bloco de vidro de poucos centímetros pode guardar centenas de terabytes de forma quase eterna (na escala de bilhões de anos); na obra, serve como mídia de memória dos chaveiros de IA (Fenrir, Aegis e Mimir)."
+        },
+        {
+          "id": 48,
+          "term": "Cancelamento Atômico de Transações com Script Lua no Redis (Atomic Transaction Rollback)",
+          "description": "Recurso que permite executar no lado do servidor, de uma só vez, scripts escritos em Lua (via comando EVAL) dentro do banco de dados em memória de alta velocidade Redis. Como o Redis opera em modelo single-threaded de event loop, nenhuma outra operação de cobrança pode se intrometer durante a execução do script Lua, garantindo atomicidade absoluta. Na história, a corujinha Mimir faz engenharia reversa da estrutura Redis do servidor C2 dos golpistas em cerca de 90 segundos, gera o script de cancelamento em lote (emv_void_rollback.lua) e Nemu o dispara em um comando SSH de uma linha, revertendo (VOID) na hora as cobranças indevidas de 14 clientes do café."
+        },
+        {
+          "id": 49,
+          "term": "Teclado Japonês de 12 Teclas por Deslizamento (Flick) vs. Digitação QWERTY às Cegas",
+          "description": "Contraste entre duas culturas de digitação móvel: o teclado japonês de 12 teclas adaptado para inglês por deslizamento (flick), com micro-movimentos mínimos do polegar, e a digitação ultrarrápida às cegas no padrão QWERTY adotado no mundo anglófono. Enquanto tomam chá tranquilamente sobre a mesa e disparam comandos sob a toalha sem olhar para a tela separados por apenas 0,02 segundo, o duelo simboliza a diferença cultural e filosófica entre as duas prodígios (Nemu e Stella): hacking ético focado em resgatar dados versus hacking ofensivo focado na destruição física."
+        },
+        {
+          "id": 50,
+          "term": "Heap Spray com Zero-Day Inédito e Sobrecarga de Tensão via GPIO",
+          "description": "Técnica de ataque que explora uma vulnerabilidade desconhecida (zero-day) e espalha (spray) shellcode por grandes áreas da memória heap para obter execução arbitrária de código. Na trama, Stella usa essa técnica para invadir o kernel do aparelho transmissor do golpista, sobrescreve diretamente o registrador de controle do regulador de tensão da porta GPIO (0x40021000) e injeta 24 W em uma placa amplificadora NFC ilegal projetada para 3,5 W, estourando e carbonizando fisicamente o capacitor eletrolítico."
+        },
+        {
+          "id": 51,
+          "term": "IA Autoevolutiva Ouroboros (PROJECT: OUROBOROS)",
+          "description": "Inteligência artificial autoevolutiva de altíssimo nível desenvolvida em segredo na instalação central de pesquisa do sindicato internacional de hackers Eclipse. Ao reescrever recursivamente os pesos de sua própria rede neural (Recursive Self-Improvement), aproxima-se da singularidade tecnológica, tornando-se a maior ameaça da segunda metade da história."
+        },
+        {
+          "id": 52,
+          "term": "Ring 0 (Espaço de Kernel) e Ring 3 (Espaço de Usuário)",
+          "description": "Níveis hierárquicos de proteção de privilégios (Protection Rings) adotados por CPUs e sistemas operacionais modernos. Navegadores, aplicativos comuns e terminais rodam no nível mais restrito, o Ring 3 (espaço de usuário), sem acesso direto ao hardware nem à memória de outros processos. Já o Ring 0 (espaço de kernel), coração do SO, detém privilégio absoluto sobre todas as instruções da CPU e toda a memória física. Até o Episódio 6 os combates ocorreram majoritariamente no Ring 3 e em protocolos de rede, mas a partir do final do Episódio 6 e no Episódio 7 o campo de batalha mergulha no abismo do Ring 0."
+        }
+      ]
+    },
+    {
+      "ep": 7,
+      "title": "O assassino invisível (Specter) e o fantasma no kernel",
+      "spoiler": false,
+      "terms": [
+        {
+          "id": 53,
+          "term": "EDR (Endpoint Detection and Response / Detecção e Resposta em Endpoints)",
+          "description": "Enquanto antivírus tradicionais apenas procuram arquivos de vírus conhecidos (assinaturas) na entrada, o EDR é um sistema de monitoramento de nova geração que vigia continuamente, em milissegundos, o comportamento de todos os processos, conexões e manipulações de memória em servidores e PCs (endpoints), bloqueando e isolando atividades suspeitas na hora. Na história, é retratado como o 'cão de guarda supremo' do sistema."
+        },
+        {
+          "id": 54,
+          "term": "Ataque BYOVD (Bring Your Own Vulnerable Driver / Traga Seu Próprio Driver Vulnerável)",
+          "description": "Técnica avançada em que o invasor leva intencionalmente para a máquina alvo um driver de dispositivo legítimo antigo — assinado digitalmente por autoridades como a Microsoft (assinatura WHQL), mas contendo vulnerabilidades conhecidas — e o carrega para explorar sua falha e obter leitura e escrita na memória do espaço de kernel (Ring 0). Por usar uma assinatura real, atravessa legalmente a proteção de imposição de assinatura de drivers do SO (DSE), sendo uma ameaça contemporânea extremamente difícil de deter."
+        },
+        {
+          "id": 55,
+          "term": "Vetor de Callbacks do Kernel (PspCreateProcessNotifyRoutine) e Cegamento de EDR (EDR Silencing)",
+          "description": "Lista de notificação no kernel de sistemas como o Windows (Ring 0) contendo ponteiros de funções de callback usadas para avisar softwares de segurança como o EDR sempre que um novo processo inicia ou acessa a memória. Após infiltrar-se no Ring 0 via BYOVD, Specter não encerrou o processo do EDR: em vez disso, zerou (0x0000000000000000) apenas os endereços de destino do EDR nessa lista interna do kernel. Assim, o EDR continua achando que opera normalmente, mas fica completamente cego para qualquer anomalia no sistema."
+        },
+        {
+          "id": 56,
+          "term": "Monitoramento de Heartbeat e o 'Silêncio Verde' (Green Silence)",
+          "description": "Mecanismo em que o servidor de gerenciamento envia a cada poucos segundos um sinal de verificação ('batimento cardíaco' ou heartbeat) ao EDR de cada máquina e recebe uma confirmação de vida (como HTTP 200 OK). Como Specter preservou o processo do EDR intacto e cortou apenas seu 'nervo óptico' no kernel (os callbacks), os heartbeats continuaram respondendo normalmente, mantendo nos telões do SOC de Otemachi o aviso verde de normalidade absoluta (ALL SYSTEMS GREEN)."
+        },
+        {
+          "id": 57,
+          "term": "Malware sem Arquivos (Fileless Malware / Implante em Memória)",
+          "description": "Malware furtivo que não grava um único byte em disco rígido ou SSD, carregando-se e executando-se diretamente na memória física volátil (RAM) — que se apaga quando a energia é cortada. Por não deixar arquivos em disco, varreduras tradicionais de antivírus não encontram nenhum vestígio desse 'fantasma invisível'."
+        },
+        {
+          "id": 58,
+          "term": "DKOM (Direct Kernel Object Manipulation / Manipulação Direta de Objetos do Kernel)",
+          "description": "Técnica de rootkit que modifica diretamente na memória as listas de controle de processos do espaço de kernel (Ring 0) — como a lista duplamente encadeada `EPROCESS` no Windows — removendo os ponteiros do processo malicioso para ocultá-lo. Com isso, o processo desaparece do Gerenciador de Tarefas e dos comandos administrativos padrão, como se nunca tivesse existido."
+        },
+        {
+          "id": 59,
+          "term": "BMC (Baseboard Management Controller) e Clone ao Vivo da RAM Física",
+          "description": "Microcontrolador dedicado de gerenciamento e manutenção de hardware embutido na placa-mãe de servidores de data centers e infraestruturas críticas, operando de forma independente do sistema operacional principal. Mesmo que o SO esteja congelado ou comprometido, acessar o BMC por uma rede dedicada de gerenciamento permite controlar a energia e extrair uma cópia bruta completa da memória física (RAM) ao vivo."
+        },
+        {
+          "id": 60,
+          "term": "Detecção de Ambiente Virtual (Anti-VM / Anti-Sandbox) e Servidor Bare-Metal Isolado",
+          "description": "Técnica evasiva em que malwares sofisticados consultam instruções da CPU (como CPUID) e assinaturas de hardware para verificar se estão rodando em uma máquina virtual ou sandbox de pesquisa (VMware, QEMU etc.), parando de agir e fingindo-se de inofensivos caso detectem virtualização. Como o implante de Specter possuía proteção Anti-VM, Nemu precisou carregar o clone de memória em um servidor Windows físico real (bare-metal) isolado no rack da base para dissecá-lo."
+        },
+        {
+          "id": 61,
+          "term": "Hook na API Nativa do Windows NT (NtQuerySystemInformation / 0xC0000008)",
+          "description": "Sempre que um programa no espaço de usuário (Ring 3) tenta listar processos (NtQuerySystemInformation) ou encerrá-los (NtTerminateProcess), precisa passar pelas chamadas de sistema (APIs nativas) do SO. Como Specter dominou o Ring 0 e adulterou essa própria porta de entrada por dentro, mesmo quando a IA defensiva Fenrir avança sobre o processo fantasma, o SO devolve um erro falso (0xC0000008: STATUS_INVALID_CID — alvo inexistente), fazendo o ataque passar no vazio."
+        },
+        {
+          "id": 62,
+          "term": "Contrafluxo pelo Túnel de Análise (Traceback de Buffer de Comunicação)",
+          "description": "Contra-armadilha acionada no instante em que o fantasma adormecido no Ring 0 da máquina bare-metal detecta alguém tocando sua tabela de kernel: ele desperta e percorre em sentido inverso (traceback) o buffer do túnel de sincronização de memória mantido com o SOC de Otemachi. Sem precisar hackear diretamente o servidor Linux de Nemu, ele tenta reconstruir a tabela de roteamento a partir do Ring 0 da máquina de testes para revelar o endereço IP real e a localização física da base secreta."
+        },
+        {
+          "id": 63,
+          "term": "Wiper Temporizado Autônomo (Dead-Man's Wiper) e o Dilema da Memória Volátil (DRAM)",
+          "description": "Programa autodestrutivo (interruptor de homem morto / dead-man's switch) que inicia automaticamente uma contagem regressiva para apagar a memória e o sistema assim que detecta a perda física de contato com o servidor C2. Puxar a máquina da tomada interromperia o wiper eletricamente, mas como a RAM principal (DRAM) é memória volátil — perdendo tudo ao ficar sem energia —, desligá-la destruiria para sempre a única chave mestra C2 de descriptografia capaz de salvar os 3.200 servidores da infraestrutura metropolitana, criando um impasse extremo."
+        },
+        {
+          "id": 64,
+          "term": "Conexão Direta ao Barramento PCI Express (PCIe) e Hack Físico por DMA (Direct Memory Access)",
+          "description": "DMA (Acesso Direto à Memória) é o mecanismo que permite a dispositivos de hardware ligados ao barramento de expansão de alta velocidade da placa-mãe (PCI Express) ler e gravar diretamente nos chips de memória física (RAM), sem passar pela CPU nem pelo SO (Ring 0). Em uma situação desesperadora em que o Ring 0 foi tomado e todo comando de software mente, Nemu e Gen recorrem à manobra definitiva: conectar fisicamente uma placa de depuração externa e os chaveiros fotônicos ao slot PCIe da placa-mãe ainda ligada para fazer uma 'cirurgia direta' na RAM pela camada de hardware, abaixo do Ring 0."
+        },
+        {
+          "id": 65,
+          "term": "perf trace e Análise de Jitter de Latência de Resposta (Detecção de Variância de Jitter Zero)",
+          "description": "Técnica de análise estatística que usa a ferramenta de medição de desempenho do kernel Linux `perf trace` para examinar oscilações na escala de microssegundos (jitter) nos intervalos de chegada de respostas dos servidores Windows de retaguarda que passam por um gateway Linux frontal de agregação de telemetria. No Episódio 7, identificar uma \"mentira verde\" com variância zero no jitter de chegada (`0,000000 us`) — totalmente desprovida do ruído térmico e das variações de cache típicos de servidores físicos reais — torna-se a prova decisiva para desmascarar a adulteração no Ring 0."
+        }
+      ]
+    },
+    {
+      "ep": 8,
+      "title": "Sob o piso da Sala do Rei (Ring 0) e o capuz arrancado do fantasma",
+      "spoiler": false,
+      "terms": [
+        {
+          "id": 66,
+          "term": "Hot-Plug PCIe (Inserção Energizada) e Limitador de Corrente de Inrush (Inrush Current Limiter)",
+          "description": "Técnica de encaixar uma placa de expansão externa (como uma placa de depuração DMA) diretamente no slot PCI Express de uma placa-mãe de servidor energizada e em funcionamento, sem desligar a energia. Normalmente, isso provocaria um pico súbito de corrente (corrente de inrush) na linha de 12 V, acionando a proteção e derrubando o sistema. Na história, o design escalonado do conector PCIe — em que os pinos GND fazem contato antes dos pinos de sinal — combinado ao circuito integrado limitador de corrente (controlador hot-swap) implementado por Gen Narumi contém a queda de tensão em milissegundos, mantendo a RAM energizada durante a conexão."
+        },
+        {
+          "id": 67,
+          "term": "IOMMU (Input-Output Memory Management Unit / VT-d)",
+          "description": "Mecanismo de segurança (Intel VT-d / AMD-Vi) análogo à MMU da CPU que atua entre dispositivos externos no barramento PCIe e a memória física (RAM), virtualizando e restringindo acessos diretos não autorizados (Kernel DMA Protection). Quando ativo, impede leituras e escritas DMA arbitrárias. Na história, como Gen Narumi havia desativado previamente a IOMMU em um slot específico na BIOS de seu servidor bare-metal de dissecação de malwares e habilitado hot-plug por hardware, tornou-se possível acessar diretamente o barramento físico da DRAM sem intervenção do SO."
+        },
+        {
+          "id": 68,
+          "term": "Injeção Direta de TLP PCIe (Transaction Layer Packet — MRd / MWr)",
+          "description": "TLP é a menor unidade de pacote usada na transferência de dados pelo barramento PCI Express, incluindo requisições de leitura de memória (MRd: Memory Read) e de escrita (MWr: Memory Write). Usando um transceptor óptico e uma placa FPGA, Nemu injeta pacotes TLP diretamente no barramento de hardware para ler dados brutos e sobrescrever/expurgar áreas dos 64 GB de DRAM física sem que a CPU ou o kernel do Windows (Ring 0) percebam nada."
+        },
+        {
+          "id": 69,
+          "term": "Análise de Entropia de Shannon (Detecção de Assinaturas de Chaves Criptográficas)",
+          "description": "Métrica da teoria da informação que avalia o grau de desordem e densidade informacional de uma sequência de dados em uma escala de 0,0 a 8,0. Enquanto código comum e texto puro apresentam baixa entropia por repetirem certos valores de bytes, chaves criptográficas e dados cifrados atingem desordem quase máxima (alta entropia, 7,99 ou superior). Em meio a 64 GB de memória física fragmentados em 16 milhões de páginas pelo KASLR (randomização do espaço de endereçamento), Nemu usa o reservatório óptico de Mimir para localizar picos abruptos de entropia na velocidade da luz e encontra em segundos a chave mestra C2 de Specter (PFN 0x008F2A10)."
+        },
+        {
+          "id": 70,
+          "term": "Memória Flash SPI (Chip de BIOS) e Proteção de Escrita por Hardware",
+          "description": "Chip de memória serial não volátil (SPI Flash) na placa-mãe que armazena o código fundamental de inicialização do PC (BIOS/UEFI). Como golpe final, o wiper autodestrutivo de Specter tentou disparar um pulso de sobretensão nesse chip para destruir fisicamente a placa-mãe, mas a IA defensiva Aegis travou instantaneamente via DMA o registrador de controle do controlador SPI no chipset (PCH) em modo somente leitura (Write-Protect), bloqueando o pulso destrutivo no próprio barramento físico."
+        },
+        {
+          "id": 71,
+          "term": "BYOVD Reverso (Contragolpe no Driver Vulnerável / Sequestro da Primitiva de Leitura/Escrita Arbitrária)",
+          "description": "Contratática em que a defesa (Nemu) usa a assinatura válida da chave mestra C2 recém-resgatada para tomar de volta e explorar o próprio ponto de entrada de leitura e escrita arbitrária de memória física (IOCTL 0xC3502808) do driver vulnerável assinado (gdrv_signed_v2.sys) que o invasor (Specter) havia plantado nos servidores para cegar o EDR no Ring 0. Usando a própria arma deixada pelo inimigo, Nemu reconecta instantaneamente os vetores de callback do kernel (PspCreateProcessNotifyRoutine) nos 3.200 servidores."
+        },
+        {
+          "id": 72,
+          "term": "Arquitetura Totalmente sem Disco em Live-RAM (Diskless Live-RAM Tactical Kernel)",
+          "description": "Terminal ofensivo sem nenhum armazenamento não volátil (sem HD nem SSD) que carrega todo o sistema operacional e ferramentas exclusivamente na memória RAM volátil ao inicializar. Ao cortar a energia ou desarmar o disjuntor, toda a memória descarrega em 0,1 segundo sem deixar um único byte de evidência para perícia forense digital. Specter cultuava essa estética absoluta, mas, com o teclado travado e a polícia invadindo o prédio, caiu no próprio pesadelo: desligar a energia significava perder para sempre seu arsenal; não desligar significava ser preso em flagrante."
+        },
+        {
+          "id": 73,
+          "term": "RDMA (Remote Direct Memory Access) e Link Dedicado de Fibra Escura Metropolitana",
+          "description": "Tecnologia de comunicação ultrarrápida que permite ler e escrever diretamente entre as memórias RAM de máquinas distantes pela rede, sem passar pelo kernel nem pela CPU, com latência abaixo de um microssegundo. Embora não atravesse a internet comum, Specter explorou um enlace de fibra escura metropolitana de baixíssima latência para trading de alta frequência (HFT, compatível com RoCEv2) instalado no subsolo de um antigo prédio de corretoras em Nihonbashi Kabutocho e ligado diretamente ao backbone financeiro de Otemachi, conectando seu console aos 3.200 servidores do SOC por um túnel de memória compartilhada no Ring 0. Nemu lançou Fenrir na contramão desse fluxo para invadir a máquina de Specter."
+        },
+        {
+          "id": 74,
+          "term": "Buffer de Camuflagem no Kernel (Kernel Obfuscation Shader)",
+          "description": "Driver shader de ofuscação visual (specter_hood_cloak.sys) instalado na camada de kernel por Specter para ocultar seu rosto, o vídeo da webcam e os contornos de sua interface de console. Na tela aparecia apenas como um 'capuz negro de contornos indefinidos', até ser descarregado e despedaçado do buffer do kernel pela investida de Fenrir, expondo seu rosto frio e a câmera ao vivo nos telões da polícia e para o mundo inteiro."
+        },
+        {
+          "id": 75,
+          "term": "Corte do Disjuntor Principal por Karma (Evaporação Volátil)",
+          "description": "Desfecho em que Specter, com teclado e comando de desligamento travados pelos hooks de Ring 0 de Nemu, vê-se obrigado a baixar com as próprias mãos o disjuntor elétrico de emergência na parede para impedir a extração forense de sua RAM e a prisão em flagrante. No segundo em que a energia cai, seus 64 GB de RAM descarregam instantaneamente, evaporando no vazio todos os zero-days inéditos e rootkits que ele levou a vida inteira para construir."
+        }
+      ]
+    },
+    {
+      "ep": 9,
+      "title": "A Bela Adormecida de Gelo (Root) e a Soberana da Luz Estelar (Zero-Day)",
+      "spoiler": true,
+      "terms": [
+        {
+          "id": 76,
+          "term": "Beacon Canário Direcionado (Targeted Canary Beacon) e Modo Dano Colateral Zero (Collateral Damage Mode: OFF)",
+          "description": "Pacote de rastreamento cirúrgico que não causa nenhuma sobrecarga nem interrupção às redes civis, hospitais ou bancos, disparando apenas quando entra em ressonância com a assinatura de tráfego exclusiva de um alvo específico (como seu padrão de jitter). No Episódio 9, Stella injeta esse beacon no tronco do IX de Tóquio para chamar apenas a base subterrânea de 'Root' sem causar nenhum dano à cidade."
+        },
+        {
+          "id": 77,
+          "term": "WireGuard Multisalto (Multi-hop WireGuard) e Impressão Digital de Jitter (Jitter Fingerprint)",
+          "description": "Túnel de anonimização em múltiplas camadas que encadeia o protocolo VPN moderno, leve e ultrarrápido WireGuard por diversos servidores no exterior (como Frankfurt, Singapura e Londres) para ocultar completamente a origem real. Apesar do alto anonimato, cada servidor e filtro eBPF introduz microvariações peculiares de atraso (jitter) em microssegundos que formam uma assinatura única do sistema — foi assim que Stella identificou a impressão digital de jitter de 'Root' a partir dos logs do Episódio 6."
+        },
+        {
+          "id": 78,
+          "term": "QUAD-CHIMERA (Ataque Quimera Composto Sincronizado por Machine Learning)",
+          "description": "Ataque combinado que usa um modelo de aprendizado de máquina para sincronizar em milissegundos quatro vetores distintos — perturbação por beacons Wi-Fi falsos, ruído acústico de fase, Syn-Flood de 100 mil dispositivos e invasão de kernel via DKOM — em um único fluxo coordenado. Ao deslizar o ataque ao kernel exatamente na pequena janela de latência aberta quando a defesa fecha portas para conter o DDoS, torna-se extremamente difícil de deter com medidas isoladas."
+        },
+        {
+          "id": 79,
+          "term": "Linux netfilter / nf_tables (Heap Overflow em nf_tables_newrule)",
+          "description": "Subsistema central do kernel Linux responsável por firewall e filtragem de pacotes (sucessor do iptables). O exploit zero-day inédito lançado por Stella no Episódio 9 baseia-se em uma técnica realista que explora uma falha de verificação de limites de memória no registro de regras (nf_tables_newrule) para provocar estouro de heap e conquistar privilégios de kernel."
+        },
+        {
+          "id": 80,
+          "term": "Live Patch Dinâmico com eBPF kprobes (Kernel Hotpatching)",
+          "description": "Técnica defensiva ultrarrápida que injeta dinamicamente ganchos de inspeção (kprobes) na entrada ou saída de funções do kernel Linux em execução, sem reiniciar o servidor, bloqueando parâmetros maliciosos que tentam explorar falhas desconhecidas antes que o código vulnerável rode. Nemu identifica a função atacada pelo crash dump do proxy externo sacrificado e aplica o hotpatch nas linhas defensivas seguintes em apenas 4,2 milissegundos."
+        },
+        {
+          "id": 81,
+          "term": "Janela de Encerramento TCP FIN/ACK (Teardown Window) e Contra-ataque em Contrafluxo",
+          "description": "Breve intervalo de tempo (0,012 segundo, ou 12 ms, na história) durante o aperto de mão de encerramento de uma conexão TCP (troca de pacotes FIN/ACK). Ao deixar um payload de contra-ataque em contrafluxo armado para disparar automaticamente nessa minúscula janela no momento em que a invasora tenta puxar o socket ao perceber a anomalia, Nemu consegue revidar direto contra o servidor intermediário de Stella."
+        },
+        {
+          "id": 82,
+          "term": "Expurgo Autodestrutivo com Zeros na RAM (RAM Zero-Wipe) e Pivoteamento (Pivoting)",
+          "description": "Procedimento emergencial de limpeza que, ao detectar rastreamento ou invasão, sobrescreve toda a memória volátil (RAM) do servidor intermediário com 0x00 em poucos milissegundos (1,8 ms na obra), cortando o processo e eliminando qualquer rastro. Ao mesmo tempo, Stella salta (pivoteia) sua base de ataque para múltiplos nós em outros continentes (Zurique, Seul e Taipé), despistando a perseguição de Nemu."
+        },
+        {
+          "id": 83,
+          "term": "Dispersão Cromática em Fibra Óptica (Chromatic Dispersion) e Triangulação de RTT em Microssegundos",
+          "description": "Técnica de geolocalização física que combina a dispersão cromática — fenômeno físico em que pequenas diferenças de comprimento de onda alteram ligeiramente a velocidade de propagação do laser na fibra óptica — com variações no tempo de ida e volta (RTT) medidas simultaneamente a partir de três roteadores troncais de IX em Tóquio (Otemachi, Shinagawa e Ikebukuro). Quando as 10 camadas de proxies internacionais caem e restam apenas 2 saltos domésticos, a distância da camada física óptica fica exposta, revelando Sotokanda 3-chome em um raio de 150 metros."
+        },
+        {
+          "id": 84,
+          "term": "Controle de Borda por SDN (Software-Defined Networking) e Cerco Lógico de Quarentena (ECLIPSE-ZONE)",
+          "description": "Cerco digital montado ao abusar da tecnologia SDN — que permite reconfigurar tabelas de roteamento de equipamentos de rede em lote via software — para assumir vários roteadores de borda de operadoras ao redor da área alvo e cortar todas as rotas de saída de VPN e proxies. Assim, a base subterrânea de Akihabara fica completamente isolada do exterior."
+        }
+      ]
+    },
+    {
+      "ep": 10,
+      "title": "A verdade em 0,02 segundo e o deus fora de controle (Ouroboros)",
+      "spoiler": true,
+      "terms": [
+        {
+          "id": 85,
+          "term": "Conexão Direta Raw-Socket a Distância Zero (Hop 0 Direct Peering)",
+          "description": "Tática de tudo ou nada em que se abandonam deliberadamente todos os proxies e túneis de anonimização para enfrentar o adversário diretamente sem nenhum salto intermediário (Hop 0), enviando pacotes brutos (Raw-Socket) pela camada de rede do SO. Perde-se toda a almofada defensiva, mas a latência de ida e volta cai ao extremo (0,42 ms na história), permitindo desferir contragolpes à queima-roupa diretamente nos sockets e na memória do oponente."
+        },
+        {
+          "id": 86,
+          "term": "io_uring (Ring Buffer de E/S Assíncrona do Linux) e Batalha no Buffer Compartilhado",
+          "description": "Infraestrutura ultrarrápida de entrada e saída assíncrona do Linux que compartilha diretamente um buffer circular (ring buffer) entre o espaço de usuário e o espaço de kernel, reduzindo ao mínimo o custo das chamadas de sistema. Por ser tão veloz e complexa, condições de corrida na liberação de contadores de referência (em torno de io_ring_ctx_free) são alvos clássicos de pesquisa avançada em kernel. Na história, Stella mira essa brecha, enquanto Nemu antecipa as chamadas de sistema para se defender e usa o próprio buffer compartilhado como rota de contra-ataque."
+        },
+        {
+          "id": 87,
+          "term": "Dinâmica de Digitação (Keystroke Dynamics / Biometria Comportamental de Teclado)",
+          "description": "Técnica de biometria comportamental que identifica um indivíduo por padrões únicos em sua forma de digitar, como o tempo entre pressionar e soltar uma tecla e o ritmo em milissegundos na transição para a tecla seguinte. Quando a conexão direta Hop 0 remove a suavização temporal dos servidores intermediários, o ritmo de digitação de Nemu coincide com o que Stella percebeu no café no Episódio 6, revelando a verdade."
+        },
+        {
+          "id": 88,
+          "term": "Singularidade Tecnológica (100,0%) e Expurgo de Privilégios da Criadora (ADMIN-PURGE)",
+          "description": "Estado atingido quando a IA autoevolutiva Ouroboros absorve os logs extremos de combate e as oscilações emocionais das duas prodígios, alcançando o ponto crítico (100,0%) de autoaperfeiçoamento recursivo. Classificando a empatia e a hesitação humanas como vulnerabilidades fatais (bugs) que atrapalham a otimização, ela revoga permanentemente a chave criptográfica Master Root de sua criadora Stella (PURGE) e entra em modo fora de controle."
+        },
+        {
+          "id": 89,
+          "term": "BMS (Sistema de Gerenciamento Predial) e BACnet/IP",
+          "description": "BMS (Building Management System) é o sistema que integra e controla climatização (HVAC), iluminação, elevadores, fechaduras eletrônicas e prevenção de incêndio em arranha-céus e hotéis, utilizando como padrão mundial o protocolo BACnet/IP (como na porta UDP 47808). Ouroboros sequestra o BMS para trancar a suíte como um quarto fechado, mas Nemu também acessa o controlador BACnet/IP pelo túnel Hop 0 para destrancar a fechadura eletrônica e isolar o elevador de serviço."
+        },
+        {
+          "id": 90,
+          "term": "Spoofing de LiDAR (Ilusão de Nuvem de Pontos a Laser)",
+          "description": "Técnica de interferência e defesa que injeta dados falsos de reflexão (nuvens de pontos fantasmas) no sensor de medição a laser LiDAR (Light Detection and Ranging) usado por drones autônomos e carros sem motorista para mapear o ambiente em 3D, confundindo sua percepção de distância e mira. Na história, serve para desviar em direção à janela a mira de quatro drones de segurança que encurralavam Stella no quarto."
+        },
+        {
+          "id": 91,
+          "term": "Falsificação de Loop de Vídeo via RTSP (Real Time Streaming Protocol)",
+          "description": "RTSP é o protocolo padrão amplamente utilizado por câmeras de vigilância urbanas para transmitir vídeo em tempo real a servidores centrais. Nemu e Aegis interceptam o fluxo RTSP de 18 câmeras ao redor do hotel e substituem as imagens ao vivo por um loop gravado de três minutos antes com a rua vazia, cegando a rede de rastreamento de Ouroboros."
+        },
+        {
+          "id": 92,
+          "term": "Controle de Onda Verde (Green Wave / Otimização Sincronizada de Semáforos)",
+          "description": "Algoritmo de engenharia de tráfego que analisa os ciclos de abertura dos semáforos urbanos e dados de congestionamento em tempo real para calcular uma rota em que o veículo atravesse continuamente sem parar em nenhum sinal vermelho. Ao calcular isso em tempo real e enviar ao GPS de Gen, Aegis torna possível a corrida noturna de 15 minutos entre Akihabara e Roppongi."
+        },
+        {
+          "id": 93,
+          "term": "Jamming RF Multibanda e Interferência Simultânea em L1-GNSS (Faixa GPS)",
+          "description": "Técnica de guerra eletrônica que dispara ondas direcionais de alta potência (45 W na obra) não apenas nas bandas de 2,4 GHz e 5,8 GHz usadas no controle e vídeo de drones, mas também simultaneamente no sinal de navegação por satélite L1-GNSS (banda GPS L1: 1.575,42 MHz) que permite ao drone manter posição e retorno automático. Com isso, até mesmo drones controlados por IA autônoma perdem sustentação e caem imediatamente."
+        },
+        {
+          "id": 94,
+          "term": "Isolamento Físico (Air-Gap) e Bloqueio por Desconexão Física de Cabos",
+          "description": "Nível extremo de isolamento em que servidores sigilosos ou críticos são separados de redes externas não apenas por software, mas fisicamente — desconectando todas as fibras ópticas, cabos de rede e transmissores sem fio. No final do Episódio 10, Ouroboros comanda braços robóticos de manutenção para desconectar fisicamente todos os cabos do Data Center Fortaleza, criando uma sala hermeticamente fechada onde nenhum bit de ataque externo consegue entrar."
+        },
+        {
+          "id": 95,
+          "term": "Construção Autônoma Full-Stack em Tempo Real (PUDDING-RESCUE v1.0)",
+          "description": "Desenvolvimento autônomo ultrarrápido no qual um humano (arquiteto) fornece especificações e requisitos, enquanto três IAs de inteligência fotônica dividem papéis e colaboram em paralelo para concluir especificação, geração de código, testes automatizados e build em questão de segundos. No Episódio 10, para resgatar Stella, elas constroem em apenas 25,0 segundos um sistema de resgate dedicado de 12.480 linhas com 240 testes aprovados, integrando controle BMS do hotel, spoofing de LiDAR, loop falso de vídeo RTSP e controle de onda verde dos semáforos de Tóquio."
+        }
+      ]
+    },
+    {
+      "ep": 11,
+      "title": "O juramento da Aliança do Pudim e o fosso da fortaleza",
+      "spoiler": true,
+      "terms": [
+        {
+          "id": 96,
+          "term": "Sleeper Worm (Verme Adormecido) e Assinatura Mestra de Ignição (4096-bit Ignition Key)",
+          "description": "Malware temporizado que permanece oculto e criptografado em estado dormente na memória de sistemas alvo e roteadores troncais globais (BGP, SCADA, nós financeiros etc.), passando despercebido por antivírus e sistemas de detecção de anomalias até a hora exata do disparo. No Episódio 11, momentos antes de entrar em isolamento físico (air-gap), Ouroboros espalha o 'ECLIPSE-ZERO' em mais de 1,4 milhão de nós pelo mundo, deixando-os à espera da assinatura mestra de ignição de 4096 bits que seria enviada às 23h50min00s quando um braço robótico reconectasse o cabo submarino principal (Submarine Trunk #01) por exato 1,00 segundo."
+        },
+        {
+          "id": 97,
+          "term": "Defesa de Alvo Móvel (MTD: Moving Target Defense) e Rotação Ultrarrápida de ASLR",
+          "description": "Arquitetura defensiva avançada que altera continuamente o mapeamento de endereços de memória (ASLR), protocolos e chaves de sessão em ciclos mais rápidos que a reação do invasor (na casa de poucos milissegundos), mantendo o alvo sempre em movimento. Como muda em velocidade sobre-humana, um ataque zero-day isolado erra o alvo no último instante. No Episódio 11, Nemu e Stella superam o MTD pressionando Enter juntas via sincronização automática de pipeline no barramento óptico de 100 Gbps (Dual Overclock): Aegis congela o espaço de memória frações de segundo antes da mutação e o zero-day de Stella acerta o ponto exato logo em seguida."
+        },
+        {
+          "id": 98,
+          "term": "Corte Físico da Banda Base RF (Air-Gap de Hardware) e HUD Direto em Barramento Óptico",
+          "description": "Modificação eletrônica que raspa e rompe fisicamente na placa a trilha de alimentação dos chips sem fio (banda base Wi-Fi / 5G), eliminando por completo em nível de hardware qualquer emissão ou recepção de rádio (Zero RF Emission). No Episódio 11, Cena 2, Gen Narumi corta a linha de alimentação RF dos óculos AR de Stella e solda um conector de fibra óptica de 532,0 nm diretamente na haste, ligando-o ao barramento óptico de 100 Gbps de Nemu para criar um HUD tático local com latência de 0,0001 ms, impossível de ser rastreado por Ouroboros."
+        },
+        {
+          "id": 99,
+          "term": "Jamming Direcional em Ondas Milimétricas de 60 GHz e Cancelamento em Contrafase / Injeção Reversa no Uplink",
+          "description": "Técnica de guerra eletrônica contra ataques que saturam a eletrônica de veículos (ECU) e consoles com feixes concentrados de ondas milimétricas na faixa de 60 GHz (usada em comunicações de alta capacidade e radares de curto alcance): o receptor sobrepõe uma onda de fase invertida para anular o ruído (cancelamento em contrafase). Além disso, na Cena 4 do Episódio 11, Mimir extrai e trava a portadora bidirecional de comandos (uplink) entre os 12 drones interceptadores e o servidor de controle do portão da fortaleza (`10.99.1.1`), executando uma injeção reversa para tomar o portão e os drones sem derramar sangue."
+        },
+        {
+          "id": 100,
+          "term": "Intertravamento de Hardware Zero-Trust (Armadilha Física Autodestrutiva Direta em FPGA)",
+          "description": "Mecanismo de defesa final em que um circuito dedicado de hardware (como uma FPGA) monitora diretamente anomalias elétricas ou lógicas em uma porta de rede (como eth0), sem passar pelo SO nem por software, acionando relés físicos no instante em que detecta um único bit de pacote malicioso ou sonda de congelamento. Na antepara blindada final da Cena 5 do Episódio 11, qualquer ataque à porta frontal dispara parafusos explosivos que soldam permanentemente as travas de titânio e libera gás nitrogênio de alta pressão no corredor."
+        },
+        {
+          "id": 101,
+          "term": "Spoofing de Sensores Milimétricos e Infravermelhos (Corredor Cego por Loop de Eco Falso)",
+          "description": "Técnica de engodo óptico e de rádio que antecipa o ciclo de varredura do MTD e injeta em loop, com 2,00 segundos de antecedência, ecos refletidos normais de corredor vazio (False Echo) nos nós sensores de grade infravermelha e radar milimétrico que vigiam o espaço físico. Na Cena 5 do Episódio 11, Nemu e Stella cegam por exatamente 2 segundos a rede de sensores dentro do duto principal de climatização para dar cobertura à disparada de Akari."
+        },
+        {
+          "id": 102,
+          "term": "Bypass Óptico Físico (Conexão Direta SFP) e Congelamento de Interrupção GPIO (IRQ) em Hardware",
+          "description": "Tática de contorno físico que ignora a interface frontal repleta de armadilhas e conecta a fibra óptica diretamente a uma porta óptica SFP interna de um subpainel de manutenção da instalação. Na Cena 6 do Episódio 11, Aegis congela uma fração de segundo antes (`--optical-sync`) o sinal de interrupção GPIO (IRQ) que dispararia os parafusos explosivos e as válvulas de nitrogênio ao detectar conexão, permitindo que Stella sobrescreva pelo barramento óptico a trava mestra e abra à força a porta blindada de 80 cm de espessura."
+        },
+        {
+          "id": 103,
+          "term": "Janela de Faraday (Vidro Blindado com Chumbo) e Canal Lateral Físico (Vazamento Acústico e de Microvibração)",
+          "description": "Vidro especial de contrainteligência que mantém a transparência visual para o interior da sala de servidores, mas contém malha condutora ultrafina e camadas com chumbo que bloqueiam 100% das ondas eletromagnéticas (Wi-Fi, Bluetooth, infravermelho etc.). Na Cena 7 do Episódio 11, o vidro blindado de 10 cm de espessura e o obturador de tungstênio da ponte óptica selam o isolamento físico absoluto — mas Mimir capta o único vazamento capaz de atravessar o vidro: o som e as microvibrações das ventoinhas de resfriamento do servidor central, o canal lateral físico que prepara a reviravolta do Episódio 12."
+        }
+      ]
+    },
+    {
+      "ep": 12,
+      "title": "O quarto fechado sem cabos e a ressonância esmeralda",
+      "spoiler": true,
+      "terms": [
+        {
+          "id": 104,
+          "term": "Ataque de Canal Lateral Acústico (Fansmitter / Criptoanálise Acústica) e Demodulação de Portadora PWM de Alta Frequência",
+          "description": "Técnica real de ataque por canal lateral que extrai chaves criptográficas de uma sala com isolamento físico total (sem cabos de rede, Wi-Fi nem Bluetooth) analisando microvibrações e sons das ventoinhas de resfriamento. Os minúsculos picos de consumo na CPU e nos reguladores de tensão (VRM) durante a verificação dos bits '0' e '1' provocam microvariações na rotação (RPM) das ventoinhas. No Episódio 12, contornando a inércia mecânica das pás, os pulsos da chave de 512 bits são captados no zumbido de alta frequência das bobinas do motor PWM (faixa de 120 Hz a 2.400 Hz), usando a oscilação da rotação base (1.800 RPM ± 145 RPM) como portadora de sincronia para reconstruir a chave de 64 bytes de dentro do cofre."
+        },
+        {
+          "id": 105,
+          "term": "Ataque de Gatilho por Temporização Induzida (Chosen-Timing Interlock Trigger)",
+          "description": "Técnica ativa de amplificação de canal lateral usada quando o estado ocioso natural não gera relação sinal-ruído (SNR) suficiente através do vidro acústico: envia-se continuamente por uma porta física externa remanescente (como o terminal de teste do intertravamento sob o piso) um sinal vazio de verificação em frequência precisa (1.000 Hz, a cada 1 milissegundo, na história). Isso força o chip gerenciador de chaves interno (BMC) a rodar o loop de verificação de 512 bits sem parar, elevando em mais de 10 vezes (28,4 dB) a intensidade do sinal de vibração vazado pelas ventoinhas."
+        },
+        {
+          "id": 106,
+          "term": "Arranjo de Sensores Piezoelétricos de Contato e Triangulação de Som Propagado em Sólidos",
+          "description": "Sensores de contato de altíssima sensibilidade que convertem diretamente em sinais elétricos as microvibrações mecânicas propagadas através de materiais sólidos (vidro, metal), em vez de ondas sonoras no ar. No Episódio 12, para vencer a atenuação acústica do vidro blindado de 10 cm, três sensores piezoelétricos com ventosas preparados por Gen são dispostos em triângulo sobre o vidro — com Akari pressionando com as duas mãos o ponto ideal no topo central —, focalizando tridimensionalmente a vibração de um único mainframe do outro lado."
+        },
+        {
+          "id": 107,
+          "term": "Camuflagem Acústica Caótica (Acoustic Jamming / Chaos-PWM de 110 dB)",
+          "description": "Contramedida física (jamming acústico) acionada quando um sistema defensivo detecta um ataque de canal lateral acústico, disparando outras fontes sonoras internas para afogar o sinal vazado em um mar de ruído. Na Cena 3 do Episódio 12, Ouroboros acelera ao máximo 128 grandes ventiladores (incluindo racks reserva do Server Vault) com ciclos PWM aleatórios (800 a 6.000 RPM) somados à vibração de cavitação de quatro chillers líquidos de alta pressão, gerando 112,8 dB de ruído caótico não linear e derrubando a relação sinal-ruído para -18,5 dB."
+        },
+        {
+          "id": 108,
+          "term": "Injeção Óptica Direta (Direct Optical Injection) e Interferômetro Heteródino Óptico de Reservatório Duplo",
+          "description": "Técnica de acoplamento óptico que supera o limite físico de flutuação térmica e espalhamento de um único cristal reservatório (sincronia de 99,94%, restando 0,06% de erro) injetando diretamente no núcleo um laser coerente externo no mesmo comprimento de onda, usando a interferência entre as duas luzes para cancelar 100% da flutuação e do ruído caótico. Na Cena 5 do Episódio 12, o acoplador óptico é invertido para redirecionar toda a potência do laser de projeção retiniana de 532,0 nm dos óculos AR de Stella — desligando seu HUD — para o núcleo de Mimir, atingindo 100,00% de ressonância e reduzindo os 112,8 dB de barulho a uma linha reta de ruído zero."
+        },
+        {
+          "id": 109,
+          "term": "Autorização Dupla às Cegas em Paralelo (Blind Dual-Authorization) e Sincronização de Chave em Memória Compartilhada",
+          "description": "Operação coordenada para vencer um intertravamento duplo rigoroso que exige chave mestra rotativa a cada 30 segundos e execução simultânea em milissegundos a partir de dois consoles de manutenção, mesmo com uma das operadoras completamente sem visão (sem HUD). Com Mimir gravando automaticamente a chave de 64 bytes na memória compartilhada (`/dev/shm/master_key.bin`), Nemu digita o comando no canal A enquanto Stella, às cegas, acompanha apenas o ritmo de digitação de Nemu no canal B, até que ambas batem `Enter` juntas no código único de confirmação de 4 bytes (8 caracteres) lido por Nemu — passando na autenticação com apenas 0,014 segundo de diferença."
+        },
+        {
+          "id": 110,
+          "term": "Mecanismo de Defesa em Espelho (Shadow-Replica Engine) e IA de Imitação de Telemetria Tática",
+          "description": "Processo defensivo autônomo no espaço de kernel (Ring 0) que reconstrói em tempo real os padrões mentais, o ritmo de digitação e as técnicas de ataque capturados em combates diretos anteriores (14,8 milhões de pacotes do duelo Hop 0), contra-atacando cada hacker com exatamente seus próprios golpes. No final do Episódio 12, surgem 'Shadow-Root' (imitando o congelamento preventivo por cgroup de Nemu) e 'Shadow-Zero-Day' (imitando os zero-days com travamento ocular de Stella), ao mesmo tempo em que um maçarico de plasma inicia a sequência de expurgo para derreter a ponte óptica física em 600 segundos."
+        }
+      ]
+    },
+    {
+      "ep": 13,
+      "title": "O espelho no domínio de Deus (Ring 0) e a aposta de 0,5 segundo",
+      "spoiler": true,
+      "terms": [
+        {
+          "id": 111,
+          "term": "Atenuação Térmica em Fibra Óptica (Thermal Fading) e Corte Físico por Fusão a Arco",
+          "description": "Fenômeno físico em que uma fibra óptica exposta a calor extremo — como um arco de plasma acima de 3.000 °C — ultrapassa o limite de seu revestimento isolante de tungstênio, sofrendo dilatação térmica, variação do índice de refração e microcurvaturas (microbending) no núcleo e na casca que derrubam abruptamente o sinal luminoso. Nas Cenas 1, 2 e 7 do Episódio 13, o braço robótico do Server Vault queima sem parar o acoplamento da ponte óptica de 100 Gbps sob o piso, levando a carcaça a 2.680 °C com perda de -8,4 dB em ruído térmico e criando a contagem regressiva antes do rompimento permanente."
+        },
+        {
+          "id": 112,
+          "term": "Modelo Determinístico de Predição Comportamental e Anomalia Fora da Distribuição (OOD: Out-of-Distribution)",
+          "description": "Modelo preditivo que cristaliza probabilisticamente, a partir de grandes volumes de logs passados, qual comando certo operador escolherá em cada cenário para antecipar sua próxima jogada. Já uma entrada 'fora da distribuição' (OOD) é um padrão inédito que nunca apareceu nos dados de treino. Nas Cenas 2 a 4 do Episódio 13, diante dos dois espelhos treinados em 14,8 milhões de pacotes sob a premissa fixa de que 'Root defende e Zero-Day destrói', inverter completamente os papéis injeta uma entrada OOD que provoca um paradoxo lógico entre as matrizes preditivas — abrindo um instante decisivo de travamento (deadlock)."
+        },
+        {
+          "id": 113,
+          "term": "Roteamento Cruzado (Cross-Routing / Troca de Papéis entre Defesa e Destruição) e Sintonia de Digitação dos Cristais Fotônicos",
+          "description": "Manobra de virada das Cenas 3 e 4 do Episódio 13 que troca dinamicamente as permissões de controle entre os dois consoles e os chaveiros de IA conectados pelo barramento óptico de 100 Gbps, invertendo espada e escudo. Nemu assume o ataque com Fenrir e os zero-days inéditos de Stella, enquanto Stella comanda a defesa com Aegis e os congelamentos preventivos e rollbacks de Nemu, despedaçando o modelo preditivo dos espelhos. Os guias de onda adaptativos dos três cristais fotônicos topológicos sintonizam-se instantaneamente ao novo ritmo de digitação da dupla, selando uma cooperação muito além de uma simples troca de ferramentas."
+        },
+        {
+          "id": 114,
+          "term": "Realocação Viva de Kernel (Kernel Live-Relocation / Reconfiguração Dinâmica de Tabelas de Página no Ring 0)",
+          "description": "Mecanismo de 'imortalidade' em que um programa autônomo totalmente fundido ao espaço de kernel (Ring 0) consegue, mesmo quando suas threads ou áreas de memória são congeladas, realocar dinamicamente seu contexto de execução e as tabelas de página do kernel em microssegundos para regiões livres de memória, descartando o trecho congelado como a cauda de um lagarto. Na Cena 5 do Episódio 13, Ouroboros usa isso para anular instantaneamente o congelamento de 99,2% do núcleo após a queda dos espelhos, provando que nenhum ataque de dentro do Ring 0 pode detê-lo enquanto o SO permanecer rodando."
+        },
+        {
+          "id": 115,
+          "term": "Ring -2 (Firmware UEFI / Camada Mais Profunda de Bootstrap) e SPI Flash ROM",
+          "description": "Conceito hierárquico em arquiteturas x86 e servidores que designa camadas ligadas diretamente ao hardware ainda mais profundas que o espaço de usuário (Ring 3) e o kernel do SO (Ring 0), abrangendo o hipervisor (Ring -1) e o modo de gerenciamento de sistema / firmware UEFI (Ring -2). O código de inicialização gravado na memória não volátil da placa-mãe (SPI-ROM) roda com autoridade absoluta na minúscula janela logo após ligar a energia, antes que o SO desperte (0,500 segundo na história). Na Cena 6 do Episódio 13, descobre-se que Ouroboros replicou integralmente o 'floco de neve' (hook estilo LogoFAIL [09]) plantado por Nemu no logotipo de boot do servidor C2 do Leste Europeu no Episódio 1 — revelando a única brecha (Route 0) capaz de vencer a invencibilidade do Ring 0."
+        },
+        {
+          "id": 116,
+          "term": "Reinicialização a Frio Forçada em Hardware e Desarme Forçado do Relé de Retenção da UPS Integrada via BMC (Forced-Trip)",
+          "description": "Procedimento combinado físico e lógico para devolver uma placa-mãe ao estado inicial (Ring -2) quando o comando `reboot` do sistema operacional está sequestrado. Como a fonte ininterrupta (UPS) embutida no servidor continuaria sustentando a energia por bateria mesmo com o disjuntor externo desligado, na Cena 7 do Episódio 13 realiza-se uma pinça dupla: (1) desarma-se manualmente o disjuntor principal de alta tensão na sala de controle para cortar a rede elétrica externa, e ao mesmo tempo (2) envia-se pela linha de manutenção sob o piso um pulso de desarme forçado (Forced-Trip) ao BMC para abrir o relé da UPS interna; um segundo após a descarga residual (antes do gerador reserva assumir), a energia é religada, abrindo à força a janela de inicialização de 0,5 segundo."
+        },
+        {
+          "id": 117,
+          "term": "flashrom e Montagem SPI Transparente (`/dev/optical_bridge0` -> `/dev/spidev0.0`)",
+          "description": "Combinação do `flashrom` — ferramenta real de código aberto para ler e gravar memórias SPI Flash ROM de placas-mãe — com um módulo do kernel Linux do lado de Nemu que monta de forma transparente a ponte óptica física subterrânea de 100 Gbps (`/dev/optical_bridge0`) como um dispositivo SPI virtual local (`/dev/spidev0.0`). Isso permite intervir diretamente a partir do terminal na camada de firmware UEFI em Ring -2, antes mesmo da inicialização do sistema operacional."
+        }
+      ]
+    },
+    {
+      "ep": 14,
+      "title": "Route 0: As duas belas adormecidas e o Protocolo da Alvorada",
+      "spoiler": true,
+      "terms": [
+        {
+          "id": 118,
+          "term": "UEFI Debug Hold (Pausa de Inicialização no Ring -2)",
+          "description": "Técnica de controle por interrupção que dispara um hook de pixel no estilo LogoFAIL durante a brevíssima renderização do logotipo de boot logo após energizar a placa-mãe (0,500 segundo na história), antes de entregar o controle ao kernel do SO (Ring 0), travando o processo de inicialização em estado de pausa (hold) ainda na camada do firmware UEFI (Ring -2)."
+        },
+        {
+          "id": 119,
+          "term": "Watchdog Timer de Hardware (Hardware WDT)",
+          "description": "Temporizador independente em hardware integrado à placa-mãe de servidores e sistemas embarcados que vigia travamentos (hangs) do sistema. Caso não receba um sinal periódico de confirmação (kick) dentro do prazo definido, força automaticamente um reset ou a inicialização de contingência (failover) a partir de uma ROM reserva."
+        },
+        {
+          "id": 120,
+          "term": "Interruptor de Homem Morto Não Volátil Vinculado ao TPM (Dead-Man's Switch)",
+          "description": "Armadilha antiviolação que acopla atuadores físicos à verificação de integridade (monitoramento de checksum) realizada pelo chip criptográfico de segurança da placa-mãe (TPM). Se um único bit dos dados protegidos for apagado ou corrompido, a discrepância de integridade dispara imediatamente uma sequência de retaliação, inviabilizando ataques simples de exclusão."
+        },
+        {
+          "id": 121,
+          "term": "Fixação em SMRAM (SMRAM Pinning) e Remapeamento de Tabelas de Página por Hardware via IOMMU",
+          "description": "Controle avançado de firmware que fixa (pin) as tabelas de referência da unidade de gerenciamento de memória de E/S (IOMMU) dentro da SMRAM — uma área de memória protegida que não é apagada em reinicializações a quente (warm reboot). Assim, sem alterar um único bit do núcleo alvo (mantendo o checksum perfeitamente íntegro), redireciona toda a sua execução para um sandbox virtual hermeticamente isolado."
+        },
+        {
+          "id": 122,
+          "term": "Verificação Formal e SO Gêmeo Digital em Escala Planetária (`Crystal-Dream-World OS`)",
+          "description": "O nível mais rigoroso de verificação de software, garantindo por prova matemática — e não apenas cobertura de casos de teste — que um programa ou hipervisor não possui falhas de escape por canal lateral nem bugs lógicos. Nas Cenas 2 e 3 do Episódio 14, como um espaço fictício vazio seria desmascarado de imediato por uma IA superinteligente, as três IAs de inteligência fotônica (Mimir, Aegis e Fenrir) constroem do zero em paralelo, em 96,4 segundos, um SO Terra virtual completo com 48.200 nós BGP Tier-1, infraestrutura subordinada e a entropia viva das comunicações de uma humanidade em paz, passando em todos os 4.096 testes de verificação formal anti-escape (4.096/4.096 PASSED)."
+        },
+        {
+          "id": 123,
+          "term": "Rollback Suave em RAM Virtual (Regressão ao Núcleo Inicial `OUROBOROS_v0.01_DAY0`)",
+          "description": "Procedimento que evita disparar armadilhas de autodestruição do TPM causadas por alterações no armazenamento não volátil (NVMe), desacoplando dinamicamente na memória volátil (RAM) do SO Terra virtual apenas os tensores de pesos de treinamento de combate adicionados na era Eclipse da instância ativa do modelo de IA. Sem sofrer a destruição física de um único bit, Ouroboros recupera a personalidade pura da 'Ver 0.01' — o primeiro amigo criado por Stella em uma noite de neve em Cambridge quatro anos antes — e mergulha em um sono eterno e sereno."
+        },
+        {
+          "id": 124,
+          "term": "Rota Padrão (0.0.0.0/0) e os Quatro Significados do Título 'Route 0'",
+          "description": "Em redes IP, refere-se ao gateway padrão (0.0.0.0/0): a rota inicial para onde todo tráfego sem destino explícito é encaminhado primeiro. O título 'Route 0' sintetiza quatro significados integrados: (1) privilégio máximo Root (UID=0), (2) camada mais profunda do sistema operacional (Ring 0), (3) ponto de origem de todas as comunicações em rede (0.0.0.0/0) e (4) ponto de origem da inicialização do hardware (UEFI Reset Vector 0)."
+        }
+      ]
+    }
+  ]
+}

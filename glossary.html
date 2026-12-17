@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>公式サイバーセキュリティ・先端技術用語集 | Route 0（ルート・ゼロ）公式サイト</title>
+  <meta name="description" content="アニメ原作小説『Route 0（ルート・ゼロ）』全14話に登場する実在のサイバー攻撃手法・防衛技術・Linuxカーネル機能・先端ハードウェア技術をエピソード別に分かりやすく解説する公式用語事典。">
+  <meta name="theme-color" content="#05070d">
+  <link rel="canonical" href="https://route0.ecolifechallenge.com/glossary.html">
+
+  <!-- Open Graph / OGP -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://route0.ecolifechallenge.com/glossary.html">
+  <meta property="og:title" content="公式サイバーセキュリティ・先端技術用語集 | Route 0（ルート・ゼロ）公式サイト">
+  <meta property="og:description" content="『Route 0（ルート・ゼロ）』全14話に登場する実在の攻撃手法・防衛技術・Linuxカーネル機能・先端ハードウェア技術をエピソード別に分かりやすく解説する公式用語事典。">
+  <meta property="og:image" content="https://route0.ecolifechallenge.com/assets/images/ogp.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="670">
+  <meta property="og:site_name" content="Route 0 公式サイト">
+  <meta property="og:locale" content="ja_JP">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://route0.ecolifechallenge.com/glossary.html">
+  <meta name="twitter:title" content="公式サイバーセキュリティ・先端技術用語集 | Route 0（ルート・ゼロ）公式サイト">
+  <meta name="twitter:description" content="『Route 0』全14話に登場する実在のサイバー攻撃・防衛技術を話数別に解説する公式用語集（ネタバレ保護付き）。">
+  <meta name="twitter:image" content="https://route0.ecolifechallenge.com/assets/images/ogp.png">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho+B1:wght@700&display=swap">
+
+  <link rel="stylesheet" href="assets/css/chrome.css?v=20261202">
+  <link rel="stylesheet" href="assets/css/subpage.css?v=20261128">
+  <script src="assets/js/i18n.js?v=20261217"></script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CM5CFKG5VQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CM5CFKG5VQ');
+  </script>
+</head>
+<body data-page="glossary">
+
+  <!-- Header (rendered by site-chrome.js) -->
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="sub-hero">
+      <div class="wrap wrap-narrow">
+        <p class="sub-eyebrow">OFFICIAL ENCYCLOPEDIA // CYBERSECURITY &amp; TECH</p>
+        <h1 class="sub-title" data-i18n="glossary.title">公式サイバーセキュリティ・先端技術用語集</h1>
+        <p class="sub-lead" data-i18n="glossary.lead">
+          『Route 0（ルート・ゼロ）』全14話の劇中に登場する実在の攻撃手法、防衛技術、Linuxカーネル機能、および光ニューロモルフィック等の先端ハードウェア技術をエピソード順にまとめた公式副読本です。後半エピソード（第9話〜第14話）はネタバレ防止のため初期状態で折りたたんでいます。
+        </p>
+      </div>
+    </section>
+
+    <section class="sub-section">
+      <div class="wrap wrap-narrow">
+        <div class="glossary-controls">
+          <div class="glossary-search-wrap" id="mimir-search-wrap">
+            <span class="mimir-search-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.2 7.2L6.8 9.2M19.8 7.2L17.2 9.2"/>
+                <circle cx="8.4" cy="12" r="3.4"/>
+                <circle cx="15.6" cy="12" r="3.4"/>
+                <path d="M11.8 12h.4"/>
+                <circle cx="8.4" cy="12" r="0.9" fill="currentColor" stroke="none"/>
+                <circle cx="15.6" cy="12" r="0.9" fill="currentColor" stroke="none"/>
+                <path d="M10.9 15.8L12 17.4l1.1-1.6"/>
+              </svg>
+            </span>
+            <input type="search" id="glossary-search" class="glossary-search" data-i18n-placeholder="glossary.searchPlaceholder" placeholder="用語名やキーワードで検索（例：cgroup, eBPF, BYOVD, UEFI...）" aria-label="用語検索" autocomplete="off">
+            <span class="mimir-search-tag" aria-hidden="true">MIMIR.INDEX</span>
+          </div>
+          <select id="glossary-ep-select" class="glossary-select" aria-label="エピソード絞り込み">
+            <option value="all" data-i18n="glossary.allEpisodes">すべてのエピソード（全14話）</option>
+          </select>
+          <label class="spoiler-toggle">
+            <input type="checkbox" id="glossary-show-spoilers">
+            <span data-i18n="glossary.spoilerToggle">ネタバレ・未公開話も一括表示</span>
+          </label>
+        </div>
+
+        <div class="glossary-stats">
+          <span id="glossary-stats-text">LOADING GLOSSARY...</span>
+          <a href="world.html" class="mono" style="color:var(--cyan);" data-i18n="glossary.worldLink">公式設定資料を見る →</a>
+        </div>
+
+        <div id="glossary-list">
+          <div class="spoiler-shield" data-i18n="glossary.loading">公式用語集を読み込んでいます...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="assets/js/site-chrome.js?v=20261202"></script>
+  <script src="assets/js/reading-progress.js?v=20261202"></script>
+  <script src="assets/js/main.js?v=20261217"></script>
+  <script src="assets/js/glossary.js?v=20261217"></script>
+  <script src="assets/js/secret-routes.js?v=20261202"></script>
+</body>
+</html>

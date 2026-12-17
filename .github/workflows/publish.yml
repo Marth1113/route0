@@ -1,0 +1,82 @@
+name: Route 0 Daily Episode Publisher
+
+# ========================================================
+# Route 0（ルート・ゼロ）連載自動公開ワークフロー
+# ========================================================
+# 毎日 日本時間(JST) 20:00 に自動実行され、
+# contents/episodes.json のスケジュールに基づいてエピソードを順次解禁します。
+
+on:
+  # 1. 定時スケジュール実行: 毎日 JST 20:00 (UTC 11:00)
+  schedule:
+    - cron: '0 11 * * *'
+
+  # 2. 手動実行（GitHubのActionsタブからいつでも手動で公開・テスト可能）
+  workflow_dispatch:
+    inputs:
+      simulate_date:
+        description: 'テスト判定日（例: 2028-10-15、空欄の場合は現在日付で実行）'
+        required: false
+        default: ''
+
+  # 3. エピソード設定やスクリプトが更新された際にも自動実行
+  push:
+    branches:
+      - main
+    paths:
+      - 'contents/episodes.json'
+      - 'scripts/publish_episodes.py'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # リポジトリへの自動プッシュ権限
+
+    steps:
+      # リポジトリをチェックアウト
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Python 環境セットアップ
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 公開スケジュール判定スクリプトの実行
+      - name: Run Episode Publisher Script
+        run: |
+          if [ -n "${{ github.event.inputs.simulate_date }}" ]; then
+            echo "Running in simulation mode for date: ${{ github.event.inputs.simulate_date }}"
+            python scripts/publish_episodes.py --date "${{ github.event.inputs.simulate_date }}"
+          else
+            python scripts/publish_episodes.py
+          fi
+
+      # 変更があれば自動コミット＆プッシュ（GitHub Pagesが自動更新されます）
+      - name: Commit and Push Updated Schedule
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          
+          # 更新された公開データをステージング
+          git add assets/data/published_schedule.json contents/today_x_post.txt
+          
+          # 変更差分がある場合のみコミット
+          if git diff --staged --quiet; then
+            echo "No changes in published schedule. Skipping commit."
+          else
+            git commit -m "Auto-publish: Route 0 episode schedule update"
+            git push origin main
+          fi
+
+      # X (Twitter) 自動投稿をAPIで行う場合の拡張枠（将来用）
+      # - name: Post to X (Optional)
+      #   env:
+      #     X_API_KEY: ${{ secrets.X_API_KEY }}
+      #     X_API_SECRET: ${{ secrets.X_API_SECRET }}
+      #     X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+      #     X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+      #   run: |
+      #     python scripts/post_to_x.py
