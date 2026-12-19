@@ -1,10 +1,10 @@
 {
   "series_title": "Route 0（ルート・ゼロ）",
-  "updated_at_jst": "2026-12-19 01:37:36",
+  "updated_at_jst": "2026-12-20 00:41:21",
   "total_episodes": 14,
-  "published_count": 0,
+  "published_count": 1,
   "start_date": "2026-12-20",
-  "is_series_started": false,
+  "is_series_started": true,
   "is_series_completed": false,
   "episodes": [
     {
@@ -12,9 +12,9 @@
       "slug": "ep01",
       "title": "身代金100億円と、プレミアムプリン1ヶ月分",
       "publish_date": "2026-12-20",
-      "is_published": false,
-      "is_new": false,
-      "scene_image": "assets/images/keyvisual.webp",
+      "is_published": true,
+      "is_new": true,
+      "scene_image": "assets/images/scenes/ep01_scene01.webp",
       "teaser": "午前2時55分。大学病院の電子カルテが自爆ランサムウェアに制圧された。患者3,000人の命を救うため警視庁が頼ったのは――星柄パジャマ姿の14歳だった。",
       "summary": "午前2時55分。大学病院の電子カルテが自爆ランサムウェアに制圧された。患者3,000人の命を救うため警視庁が頼ったのは――星柄パジャマ姿の14歳だった。",
       "x_post_draft": "【連載第1話 公開】『Route 0』\n「身代金100億円と、プレミアムプリン1ヶ月分」\n\n午前2時55分。大学病院の電子カルテが自爆ランサムウェアに制圧された。\n患者3,000人の命を救うため警視庁が頼ったのは――星柄パジャマ姿の14歳の少女だった。\n\n#Route0 #アニメ原作小説"
