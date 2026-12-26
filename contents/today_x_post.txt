@@ -1,12 +1,12 @@
-【連載第7話 公開】『Route 0』
-「姿なき暗殺者（スペクター）と、カーネル空間の亡霊」
+【連載第8話 公開】『Route 0』
+「王様の間（Ring 0）の床下と、剥がされた亡霊のフード」
 
-ログに痕跡が残らない！？
-OSの最深部『Ring 0』から忍び寄る暗殺型ハッカー・スペクターの刃が迫る！
+OSの床下からメモリを直接覗け！
+PCIeバス直結DMAプローブが、痕跡なき亡霊の正体を暴き出す――！
 
 #Route0 #アニメ原作小説
 
 ▼ 公式Webページで読む
 https://route0.ecolifechallenge.com/
 
-（※本日の添付画像: assets/images/scenes/ep07_scene06.webp）
+（※本日の添付画像: assets/images/keyvisual.webp）
